@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Options Zetamac">
+<meta name="theme-color" content="#ffffff">
+<title>Options Arithmetic Game</title>
+<style>
+  body{
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:15px; line-height:1.5; color:#000; background:#fff; margin:0;
+  }
+  .container{max-width:600px; margin:54px auto; padding:0 24px}
+  h1{font-size:28px; font-weight:bold; margin:0 0 14px}
+  p.intro{margin:0 0 24px}
+  a{color:#1a0dab}
+
+  /* config */
+  .mode{margin-bottom:13px}
+  .mode label{font-weight:bold; cursor:pointer}
+  .mode input{margin-right:7px; vertical-align:middle}
+  .mode .desc{display:block; margin-left:24px; font-weight:normal; color:#555; font-size:14px}
+  .err{color:#c00; font-size:14px; margin:4px 0 0; display:none}
+
+  .ranges{margin:22px 0 6px}
+  .range-line{margin:7px 0}
+  .num{
+    width:52px; text-align:center; border:1px solid #999; border-radius:3px;
+    padding:2px 4px; font:inherit; font-size:14px;
+  }
+  .num.k{width:46px}
+  .muted{color:#777; font-size:13px}
+
+  .dur{margin:22px 0 4px}
+  .dur .lbl{font-weight:bold; margin-bottom:6px}
+  .dur label{display:block; margin:3px 0; cursor:pointer}
+  .dur input{margin-right:7px}
+
+  button.start{
+    margin-top:22px; padding:7px 20px; font:inherit; font-size:15px;
+    border:1px solid #888; background:#f3f3f3; border-radius:4px; cursor:pointer;
+  }
+  button.start:hover{background:#e8e8e8}
+
+  .note{margin-top:30px; padding-top:16px; border-top:1px solid #ddd; font-size:13px; color:#666; line-height:1.7}
+  .note code{background:#f1f1f1; padding:1px 4px; border-radius:3px}
+
+  /* game */
+  #game{display:none; text-align:center}
+  .keybox{
+    display:inline-block; text-align:left; background:#ededed; border-radius:10px;
+    padding:12px 18px; font-size:15px; line-height:1.7; margin:8px 0 56px;
+  }
+  .keybox b{font-weight:bold}
+  .givens{font-size:19px; color:#333; margin-bottom:16px}
+  .givens span{margin:0 9px; white-space:nowrap}
+  .givens b{color:#000}
+  .ask{font-size:30px; white-space:nowrap}
+  #answer{
+    width:140px; font:inherit; font-size:28px; text-align:center;
+    border:1px solid #888; border-radius:4px; padding:3px 6px; margin-left:8px;
+  }
+  #answer:focus{outline:2px solid #6a9bd8; border-color:#6a9bd8}
+  .pm{
+    margin-left:8px; width:46px; height:46px; font-size:22px; vertical-align:middle;
+    border:1px solid #888; border-radius:6px; background:#f3f3f3; cursor:pointer;
+  }
+  .pm:active{background:#e0e0e0}
+  .tip{margin-top:46px; color:#888; font-size:13px}
+
+  /* done */
+  #done{display:none; text-align:center}
+  #done h2{font-size:20px; font-weight:bold; margin:8px 0 18px}
+  .final{font-size:60px; font-weight:bold}
+  .final-lbl{color:#666; font-size:14px}
+  .sess{color:#666; font-size:14px; margin:12px 0 26px}
+  button.again{padding:7px 20px; font:inherit; font-size:15px; border:1px solid #888; background:#f3f3f3; border-radius:4px; cursor:pointer}
+  button.again:hover{background:#e8e8e8}
+  button.link{display:block; margin:16px auto 0; background:none; border:none; color:#1a0dab; font:inherit; font-size:14px; cursor:pointer; text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- CONFIG -->
+  <div id="config">
+    <h1>Options Arithmetic Game</h1>
+    <p class="intro">A fast-paced speed drill on put&ndash;call parity. Choose one or more modes, then solve as many as you can before time runs out. Prices are in dollars and cents.</p>
+
+    <div class="mode">
+      <label><input type="checkbox" name="mode" value="parity" checked> Put&ndash;call parity</label>
+      <span class="desc">Given S, K, r/c and one leg &rarr; price the other</span>
+    </div>
+    <div class="mode">
+      <label><input type="checkbox" name="mode" value="combo" checked> Combos</label>
+      <span class="desc">C &minus; P</span>
+    </div>
+    <div class="mode">
+      <label><input type="checkbox" name="mode" value="straddle" checked> Straddles</label>
+      <span class="desc">C + P</span>
+    </div>
+    <div class="mode">
+      <label><input type="checkbox" name="mode" value="bwps" checked> Buy-writes &amp; puts + stock</label>
+      <span class="desc">Buy-write = P + r/c &nbsp;&middot;&nbsp; Put + stock = C &minus; r/c</span>
+    </div>
+    <p class="err" id="err">Select at least one mode.</p>
+
+    <div class="ranges">
+      <div class="range-line">Stock S: within ( <input class="num" id="spread" value="5"> ) of the strike</div>
+      <div class="range-line">Strike K: ( <input class="num k" id="kMin" value="50"> to <input class="num k" id="kMax" value="120"> ) <span class="muted">multiples of 5</span></div>
+      <div class="range-line">Carry r/c: ( <input class="num" id="rcMin" value="0"> to <input class="num" id="rcMax" value="2"> )</div>
+      <div class="range-line">Option price: ( <input class="num" id="legMin" value="0.50"> to <input class="num" id="legMax" value="8"> )</div>
+    </div>
+
+    <div class="dur">
+      <div class="lbl">Duration:</div>
+      <label><input type="radio" name="dur" value="30"> 30 seconds</label>
+      <label><input type="radio" name="dur" value="60"> 60 seconds</label>
+      <label><input type="radio" name="dur" value="120" checked> 120 seconds</label>
+      <label><input type="radio" name="dur" value="300"> 300 seconds</label>
+      <label><input type="radio" name="dur" value="600"> 600 seconds</label>
+    </div>
+
+    <button class="start" id="startBtn">Start</button>
+
+    <div class="note">
+      Convention: <code>C &minus; P = (S &minus; K) + r/c</code>, where r/c is the rate/carry term.<br>
+      Buy-write <code>= P + r/c</code> &nbsp;&middot;&nbsp; Put + stock <code>= C &minus; r/c</code> &nbsp;&middot;&nbsp; Straddle <code>= C + P</code>.<br>
+      Type answers to the cent (a leading <code>&minus;</code> or <code>-</code> gives a negative). No need for trailing zeros.
+    </div>
+  </div>
+
+  <!-- GAME -->
+  <div id="game">
+    <div class="keybox">
+      Seconds left: <b id="time">120</b><br>
+      Score: <b id="score">0</b>
+    </div>
+    <div class="givens" id="givens"></div>
+    <div class="ask"><span id="askLabel"></span> = <input id="answer" inputmode="decimal" autocomplete="off" spellcheck="false"><button type="button" id="pm" class="pm">&plusmn;</button></div>
+    <div class="tip">Correct answers advance automatically.</div>
+  </div>
+
+  <!-- DONE -->
+  <div id="done">
+    <h2>Time's up!</h2>
+    <div class="final-lbl">Final score</div>
+    <div class="final" id="finalScore">0</div>
+    <div class="sess" id="sess"></div>
+    <button class="again" id="againBtn">Play again</button>
+    <button class="link" id="backBtn">Change settings</button>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  function randint(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
+  function fmt2(c){ return (c/100).toFixed(2); }
+
+  var cfg, current, score, timeLeft, timer, sessionBest = 0;
+
+  function readCfg(){
+    var modes = [].slice.call(document.querySelectorAll('input[name=mode]:checked')).map(function(c){return c.value;});
+    var dur = +document.querySelector('input[name=dur]:checked').value;
+    var val = function(id){ return parseFloat($(id).value); };
+    var kMin = val('kMin'), kMax = val('kMax');
+    var kLo = Math.ceil(Math.min(kMin,kMax)/5), kHi = Math.floor(Math.max(kMin,kMax)/5);
+    if(kHi < kLo) kHi = kLo;
+    var cents = function(x){ return Math.round(x*100); };
+    return {
+      modes: modes, dur: dur, kLo: kLo, kHi: kHi,
+      spreadC: Math.max(0, cents(val('spread'))),
+      rcLoC: cents(Math.min(val('rcMin'),val('rcMax'))),
+      rcHiC: cents(Math.max(val('rcMin'),val('rcMax'))),
+      legLoC: Math.max(1, cents(Math.min(val('legMin'),val('legMax')))),
+      legHiC: Math.max(1, cents(Math.max(val('legMin'),val('legMax'))))
+    };
+  }
+
+  function scenario(){
+    var Kc = 5*randint(cfg.kLo,cfg.kHi)*100;
+    var Sc = Kc + randint(-cfg.spreadC, cfg.spreadC);
+    var rcc = randint(cfg.rcLoC, cfg.rcHiC);
+    var comboC = (Sc - Kc) + rcc;
+    var legC = randint(cfg.legLoC, cfg.legHiC);
+    var Cc, Pc;
+    if(comboC >= 0){ Pc = legC; Cc = legC + comboC; } else { Cc = legC; Pc = legC - comboC; }
+    return {Kc:Kc, Sc:Sc, rcc:rcc, Cc:Cc, Pc:Pc, comboC:comboC,
+            straddleC:Cc+Pc, buywriteC:Pc+rcc, putstockC:Cc-rcc};
+  }
+
+  function question(){
+    var modes = cfg.modes;
+    var m = modes[randint(0, modes.length-1)];
+    var s = scenario();
+    var base = [['S',fmt2(s.Sc)],['K',String(s.Kc/100)],['r/c',fmt2(s.rcc)]];
+    if(m === 'parity'){
+      return Math.random()<0.5
+        ? {givens: base.concat([['P',fmt2(s.Pc)]]), label:'C', answer:s.Cc}
+        : {givens: base.concat([['C',fmt2(s.Cc)]]), label:'P', answer:s.Pc};
+    }
+    if(m === 'combo'){
+      return {givens: base, label:'C \u2212 P', answer:s.comboC};
+    }
+    if(m === 'straddle'){
+      var leg = Math.random()<0.5 ? ['C',fmt2(s.Cc)] : ['P',fmt2(s.Pc)];
+      return {givens: base.concat([leg]), label:'C + P', answer:s.straddleC};
+    }
+    // bwps
+    return Math.random()<0.5
+      ? {givens: base.concat([['P',fmt2(s.Pc)]]), label:'Buy-write', answer:s.buywriteC}
+      : {givens: base.concat([['C',fmt2(s.Cc)]]), label:'Put + stock', answer:s.putstockC};
+  }
+
+  function render(){
+    $('givens').innerHTML = current.givens.map(function(g){
+      return '<span>'+g[0]+' = <b>'+g[1]+'</b></span>';
+    }).join('');
+    $('askLabel').textContent = current.label;
+    $('answer').value = '';
+    $('answer').focus();
+  }
+
+  function next(){ current = question(); render(); }
+
+  function check(){
+    var t = $('answer').value.trim().replace('\u2212','-');
+    if(t==='' || t==='-' || t==='.' || t==='-.') return;
+    var num = Number(t);
+    if(isNaN(num)) return;
+    if(Math.round(num*100) === current.answer){
+      score++; $('score').textContent = score; next();
+    }
+  }
+
+  function start(){
+    cfg = readCfg();
+    if(cfg.modes.length === 0){ $('err').style.display='block'; return; }
+    $('err').style.display='none';
+    score = 0; timeLeft = cfg.dur;
+    $('score').textContent = '0'; $('time').textContent = timeLeft;
+    $('config').style.display='none'; $('done').style.display='none';
+    $('game').style.display='block';
+    next();
+    clearInterval(timer);
+    timer = setInterval(function(){
+      timeLeft--; $('time').textContent = timeLeft;
+      if(timeLeft <= 0) finish();
+    }, 1000);
+  }
+
+  function finish(){
+    clearInterval(timer);
+    $('game').style.display='none'; $('done').style.display='block';
+    $('finalScore').textContent = score;
+    if(score > sessionBest) sessionBest = score;
+    $('sess').textContent = 'Best this session: ' + sessionBest;
+  }
+
+  $('answer').addEventListener('input', check);
+  var pm = $('pm');
+  pm.addEventListener('mousedown', function(e){ e.preventDefault(); }); // keep keyboard up
+  pm.addEventListener('click', function(){
+    var el = $('answer');
+    el.value = el.value.charAt(0) === '-' ? el.value.slice(1) : '-' + el.value;
+    el.focus(); check();
+  });
+  $('startBtn').addEventListener('click', start);
+  $('againBtn').addEventListener('click', start);
+  $('backBtn').addEventListener('click', function(){
+    $('done').style.display='none'; $('config').style.display='block';
+  });
+})();
+</script>
+</body>
+</html>
