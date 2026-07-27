@@ -14,10 +14,17 @@
     font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
     font-size:15px; line-height:1.5; color:#000; background:#fff; margin:0;
   }
-  .container{max-width:600px; margin:54px auto; padding:0 24px}
-  h1{font-size:28px; font-weight:bold; margin:0 0 14px}
-  p.intro{margin:0 0 24px}
+  .container{max-width:1040px; margin:40px auto; padding:0 24px}
+  #tab-drill{max-width:600px; margin:0 auto}
+  h1{font-size:26px; font-weight:bold; margin:0 0 14px}
+  p.intro{margin:0 0 22px}
   a{color:#1a0dab}
+
+  /* tabs */
+  .tabs{display:flex; gap:2px; border-bottom:1px solid #ccc; margin-bottom:26px}
+  .tab{padding:9px 18px; font:inherit; font-size:15px; border:none; background:none; cursor:pointer;
+       color:#666; border-bottom:2px solid transparent; margin-bottom:-1px}
+  .tab.on{color:#000; font-weight:bold; border-bottom-color:#000}
 
   /* config */
   .mode{margin-bottom:13px}
@@ -28,10 +35,7 @@
 
   .ranges{margin:22px 0 6px}
   .range-line{margin:7px 0}
-  .num{
-    width:52px; text-align:center; border:1px solid #999; border-radius:3px;
-    padding:2px 4px; font:inherit; font-size:14px;
-  }
+  .num{width:52px; text-align:center; border:1px solid #999; border-radius:3px; padding:2px 4px; font:inherit; font-size:14px}
   .num.k{width:46px}
   .muted{color:#777; font-size:13px}
 
@@ -40,35 +44,27 @@
   .dur label{display:block; margin:3px 0; cursor:pointer}
   .dur input{margin-right:7px}
 
-  button.start{
-    margin-top:22px; padding:7px 20px; font:inherit; font-size:15px;
-    border:1px solid #888; background:#f3f3f3; border-radius:4px; cursor:pointer;
-  }
+  button.start{margin-top:22px; padding:8px 20px; font:inherit; font-size:15px;
+    border:1px solid #888; background:#f3f3f3; border-radius:4px; cursor:pointer}
   button.start:hover{background:#e8e8e8}
 
   .note{margin-top:30px; padding-top:16px; border-top:1px solid #ddd; font-size:13px; color:#666; line-height:1.7}
   .note code{background:#f1f1f1; padding:1px 4px; border-radius:3px}
 
-  /* game */
+  /* drill game */
   #game{display:none; text-align:center}
-  .keybox{
-    display:inline-block; text-align:left; background:#ededed; border-radius:10px;
-    padding:12px 18px; font-size:15px; line-height:1.7; margin:8px 0 56px;
-  }
+  .keybox{display:inline-block; text-align:left; background:#ededed; border-radius:10px;
+    padding:12px 18px; font-size:15px; line-height:1.7; margin:8px 0 56px}
   .keybox b{font-weight:bold}
   .givens{font-size:19px; color:#333; margin-bottom:16px}
   .givens span{margin:0 9px; white-space:nowrap}
   .givens b{color:#000}
   .ask{font-size:30px; white-space:nowrap}
-  #answer{
-    width:140px; font:inherit; font-size:28px; text-align:center;
-    border:1px solid #888; border-radius:4px; padding:3px 6px; margin-left:8px;
-  }
+  #answer{width:140px; font:inherit; font-size:28px; text-align:center;
+    border:1px solid #888; border-radius:4px; padding:3px 6px; margin-left:8px}
   #answer:focus{outline:2px solid #6a9bd8; border-color:#6a9bd8}
-  .pm{
-    margin-left:8px; width:46px; height:46px; font-size:22px; vertical-align:middle;
-    border:1px solid #888; border-radius:6px; background:#f3f3f3; cursor:pointer;
-  }
+  .pm{margin-left:8px; width:46px; height:46px; font-size:22px; vertical-align:middle;
+    border:1px solid #888; border-radius:6px; background:#f3f3f3; cursor:pointer}
   .pm:active{background:#e0e0e0}
   .tip{margin-top:46px; color:#888; font-size:13px}
 
@@ -81,8 +77,89 @@
   button.again{padding:7px 20px; font:inherit; font-size:15px; border:1px solid #888; background:#f3f3f3; border-radius:4px; cursor:pointer}
   button.again:hover{background:#e8e8e8}
   button.link{display:block; margin:16px auto 0; background:none; border:none; color:#1a0dab; font:inherit; font-size:14px; cursor:pointer; text-decoration:underline}
+
+  /* mock */
+  .tape{font-size:17px; margin:20px 0 20px}
+  .tape span{margin-right:20px; white-space:nowrap}
+  .tape b{font-weight:bold}
+  .tape .d{color:#999}
+  table.mkt{border-collapse:collapse; width:100%; max-width:430px; font-variant-numeric:tabular-nums}
+  table.mkt th{text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:#999; font-weight:normal; padding:2px 14px 8px 0}
+  table.mkt td{padding:8px 14px 8px 0; font-size:17px; border-top:1px solid #eee}
+  table.mkt tr.center td{background:#f6f6f6}
+  .role{display:inline-block; min-width:58px; color:#888; font-size:13px}
+  .rolev{font-weight:bold}
+  #detail{margin-top:18px}
+  #detail table.mkt td{font-size:15px}
+  .qask{font-size:19px; font-weight:bold; margin:20px 0 12px}
+  #quoteInput{font:inherit; font-size:17px; padding:8px 10px; width:230px; max-width:70%;
+    border:1px solid #888; border-radius:4px; font-variant-numeric:tabular-nums}
+  #quoteInput:focus{outline:2px solid #6a9bd8; border-color:#6a9bd8}
+  #quoteSubmit{margin-left:8px; padding:8px 16px; font:inherit; font-size:15px;
+    border:1px solid #888; background:#f3f3f3; border-radius:4px; cursor:pointer}
+  #quoteSubmit:hover{background:#e8e8e8}
+  .qfmt{color:#999; font-size:13px; margin-top:9px}
+  .qfmt code{background:#f1f1f1; padding:1px 4px; border-radius:3px}
+  #quoteEcho{margin-top:14px; font-size:16px; min-height:20px}
+  #quoteEcho.good{color:#1b6b3a}
+  #quoteEcho.bad{color:#c00}
+  #submitted{margin-top:20px; font-size:15px; font-variant-numeric:tabular-nums}
+  #submitted .hd{font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:#999; margin-bottom:6px}
+  #submitted .row{padding:4px 0; color:#333}
+  #submitted .row b{color:#000}
+  #submitted .row.wrong{color:#c00}
+  #submitted .tag{display:inline-block; background:#c00; color:#fff; font-size:10px; font-weight:bold;
+    padding:1px 6px; border-radius:3px; margin-left:8px; text-transform:uppercase; letter-spacing:.05em; vertical-align:middle}
+  #bbo{margin-top:24px; font-size:15px; font-variant-numeric:tabular-nums; display:none}
+  #bbo .hd{font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:#999; margin-bottom:6px}
+  #bbo .row{padding:4px 0; color:#333}
+  #bbo .row b{color:#000}
+  #custWrap{margin-top:26px}
+  .cust-hd{font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:#999; margin-bottom:6px}
+  #custOrder{font-size:18px; font-variant-numeric:tabular-nums}
+  #custOrder b{font-weight:bold}
+  #impactBar{height:7px; background:#ececec; border-radius:4px; overflow:hidden; display:none; max-width:360px; margin-top:5px}
+  #impactFill{height:100%; width:0%; background:#1b6b3a; border-radius:4px}
+  .act-row{margin-top:12px}
+  #actionInput{font:inherit; font-size:16px; padding:7px 10px; width:210px; max-width:66%; border:1px solid #888; border-radius:4px; font-variant-numeric:tabular-nums}
+  #actionInput:focus{outline:2px solid #6a9bd8; border-color:#6a9bd8}
+  #actionSubmit{margin-left:8px; padding:7px 14px; font:inherit; font-size:14px; border:1px solid #888; background:#f3f3f3; border-radius:4px; cursor:pointer}
+  #actionSubmit:hover{background:#e8e8e8}
+  .action-fmt{color:#999; font-size:12px; margin-top:7px}
+  .action-fmt code{background:#f1f1f1; padding:1px 4px; border-radius:3px}
+  #actionEcho{margin-top:10px; font-size:15px; min-height:18px}
+  #actionEcho.good{color:#1b6b3a; font-weight:bold}
+  #actionEcho.warn{color:#c77c00; font-weight:bold}
+  #actionEcho.bad{color:#c00}
+  .board-cols{display:flex; flex-wrap:wrap; gap:30px; align-items:flex-start}
+  .col-left{flex:0 0 270px}
+  .col-right{flex:1 1 280px; min-width:0}
+  .col-ladder{flex:0 0 360px}
+  .ladder-title{font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:#999; margin:0 0 8px}
+  #stockWarn{display:none; font-size:12px; color:#c0392b; background:#fdecea; border:1px solid #f5c6cb; border-radius:4px; padding:5px 8px; margin:0 0 8px; line-height:1.35}
+  .ladder-wrap{max-height:540px; overflow-y:auto; border:1px solid #ddd; border-radius:4px; user-select:none}
+  .ladder-ctl{font-size:12px; color:#555; margin:0 0 8px}
+  .ladder-ctl input{width:60px; padding:3px 5px; border:1px solid #999; border-radius:3px; font:inherit; font-size:12px; font-variant-numeric:tabular-nums}
+  .ladder-hint{color:#aaa; font-size:11px; margin-left:6px}
+  table.ladder{border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; font-size:12px}
+  table.ladder th{position:sticky; top:0; background:#fafafa; font-size:9.5px; text-transform:uppercase;
+    letter-spacing:.02em; color:#999; font-weight:normal; padding:6px 3px; border-bottom:1px solid #ddd; text-align:center; white-space:nowrap}
+  table.ladder td{padding:0 4px; text-align:center; border-bottom:1px solid #f4f4f4; height:20px; color:#333}
+  table.ladder td.px{font-weight:bold; background:#f7f7f7; color:#000; width:54px}
+  table.ladder td.cbid{background:#f0f6fb}
+  table.ladder td.coff{background:#fbf1f1}
+  table.ladder td.mybid{cursor:default; background:#e2edfa; color:#15507a; font-weight:bold}
+  table.ladder td.myoff{cursor:default; background:#fae4e4; color:#9a2b2b; font-weight:bold}
+  .ladder-wrap.armed table.ladder td.mybid, .ladder-wrap.armed table.ladder td.myoff{cursor:pointer}
+  table.ladder td.buys, table.ladder td.sells{color:#1b6b3a; font-weight:bold}
+  table.ladder tr.here td.px{background:#fff3cd}
+  table.ladder tr.locked-lvl td.px{background:#bfe6cb}
+  #lockBadge{display:none; font-size:9px; font-weight:bold; color:#fff; background:#1b6b3a; padding:1px 7px; border-radius:8px; letter-spacing:.04em; vertical-align:middle; text-transform:uppercase}
+  .ladder-wrap.locked{border-color:#1b6b3a; box-shadow:0 0 0 2px rgba(27,107,58,.3)}
+  .ladder-wrap.locked table.ladder td{border-bottom-color:#dcdcdc}
+
   @media (max-width: 480px){
-    .container{ margin:28px auto; }
+    .container{ margin:22px auto; }
     .keybox{ margin-bottom:30px; }
     .givens{ font-size:17px; margin-bottom:14px; }
     .givens span{ display:block; margin:5px 0; }
@@ -90,79 +167,144 @@
     #answer{ width:104px; font-size:21px; margin-left:6px; }
     .pm{ width:40px; height:40px; font-size:19px; margin-left:6px; }
     .tip{ margin-top:26px; }
+    .tape span{ display:block; margin:5px 0; }
+    table.mkt td{ font-size:16px; }
+    .col-left, .col-right, .col-ladder{ flex-basis:100%; }
+    .board-cols{ gap:22px; }
   }
 </style>
 </head>
 <body>
 <div class="container">
 
-  <!-- CONFIG -->
-  <div id="config">
-    <h1>Options Arithmetic Game</h1>
-    <p class="intro">A fast-paced speed drill on put&ndash;call parity. Choose one or more modes, then solve as many as you can before time runs out. Prices are in dollars and cents.</p>
-
-    <div class="mode">
-      <label><input type="checkbox" name="mode" value="parity" checked> Put&ndash;call parity</label>
-      <span class="desc">Given S, K, r/c and one leg &rarr; price the other</span>
-    </div>
-    <div class="mode">
-      <label><input type="checkbox" name="mode" value="combo" checked> Combos</label>
-      <span class="desc">C &minus; P</span>
-    </div>
-    <div class="mode">
-      <label><input type="checkbox" name="mode" value="straddle" checked> Straddles</label>
-      <span class="desc">C + P</span>
-    </div>
-    <div class="mode">
-      <label><input type="checkbox" name="mode" value="bwps" checked> Buy-writes &amp; puts + stock</label>
-      <span class="desc">Buy-write = P + r/c &nbsp;&middot;&nbsp; Put + stock = C &minus; r/c</span>
-    </div>
-    <p class="err" id="err">Select at least one mode.</p>
-
-    <div class="ranges">
-      <div class="range-line">Stock S: within ( <input class="num" id="spread" value="5"> ) of the strike</div>
-      <div class="range-line">Strike K: ( <input class="num k" id="kMin" value="50"> to <input class="num k" id="kMax" value="120"> ) <span class="muted">multiples of 5</span></div>
-      <div class="range-line">Carry r/c: ( <input class="num" id="rcMin" value="0"> to <input class="num" id="rcMax" value="2"> )</div>
-      <div class="range-line">Option price: ( <input class="num" id="legMin" value="0.50"> to <input class="num" id="legMax" value="8"> )</div>
-    </div>
-
-    <div class="dur">
-      <div class="lbl">Duration:</div>
-      <label><input type="radio" name="dur" value="30"> 30 seconds</label>
-      <label><input type="radio" name="dur" value="60"> 60 seconds</label>
-      <label><input type="radio" name="dur" value="120" checked> 120 seconds</label>
-      <label><input type="radio" name="dur" value="300"> 300 seconds</label>
-      <label><input type="radio" name="dur" value="600"> 600 seconds</label>
-    </div>
-
-    <button class="start" id="startBtn">Start</button>
-
-    <div class="note">
-      Convention: <code>C &minus; P = (S &minus; K) + r/c</code>, where r/c is the rate/carry term.<br>
-      Buy-write <code>= P + r/c</code> &nbsp;&middot;&nbsp; Put + stock <code>= C &minus; r/c</code> &nbsp;&middot;&nbsp; Straddle <code>= C + P</code>.<br>
-      Type answers to the cent (a leading <code>&minus;</code> or <code>-</code> gives a negative). No need for trailing zeros.
-    </div>
+  <div class="tabs">
+    <button class="tab on" data-tab="drill">Drill</button>
+    <button class="tab" data-tab="mock">Mock</button>
   </div>
 
-  <!-- GAME -->
-  <div id="game">
-    <div class="keybox">
-      Seconds left: <b id="time">120</b><br>
-      Score: <b id="score">0</b>
+  <!-- ================= DRILL TAB ================= -->
+  <div id="tab-drill" class="tabpane">
+
+    <div id="config">
+      <h1>Options Arithmetic Game</h1>
+      <p class="intro">A fast-paced speed drill on put&ndash;call parity. Choose one or more modes, then solve as many as you can before time runs out. Prices are in dollars and cents.</p>
+
+      <div class="mode">
+        <label><input type="checkbox" name="mode" value="parity" checked> Put&ndash;call parity</label>
+        <span class="desc">Given S, K, r/c and one leg &rarr; price the other</span>
+      </div>
+      <div class="mode">
+        <label><input type="checkbox" name="mode" value="combo" checked> Combos</label>
+        <span class="desc">C &minus; P</span>
+      </div>
+      <div class="mode">
+        <label><input type="checkbox" name="mode" value="straddle" checked> Straddles</label>
+        <span class="desc">C + P</span>
+      </div>
+      <div class="mode">
+        <label><input type="checkbox" name="mode" value="bwps" checked> Buy-writes &amp; puts + stock</label>
+        <span class="desc">Buy-write = P + r/c &nbsp;&middot;&nbsp; Put + stock = C &minus; r/c</span>
+      </div>
+      <p class="err" id="err">Select at least one mode.</p>
+
+      <div class="ranges">
+        <div class="range-line">Stock S: within ( <input class="num" id="spread" value="5"> ) of the strike</div>
+        <div class="range-line">Strike K: ( <input class="num k" id="kMin" value="50"> to <input class="num k" id="kMax" value="120"> ) <span class="muted">multiples of 5</span></div>
+        <div class="range-line">Carry r/c: ( <input class="num" id="rcMin" value="0"> to <input class="num" id="rcMax" value="2"> )</div>
+        <div class="range-line">Option price: ( <input class="num" id="legMin" value="0.50"> to <input class="num" id="legMax" value="8"> )</div>
+      </div>
+
+      <div class="dur">
+        <div class="lbl">Duration:</div>
+        <label><input type="radio" name="dur" value="30"> 30 seconds</label>
+        <label><input type="radio" name="dur" value="60"> 60 seconds</label>
+        <label><input type="radio" name="dur" value="120" checked> 120 seconds</label>
+        <label><input type="radio" name="dur" value="300"> 300 seconds</label>
+        <label><input type="radio" name="dur" value="600"> 600 seconds</label>
+      </div>
+
+      <button class="start" id="startBtn">Start</button>
+
+      <div class="note">
+        Convention: <code>C &minus; P = (S &minus; K) + r/c</code>, where r/c is the reversal/conversion.<br>
+        Buy-write <code>= P + r/c</code> &nbsp;&middot;&nbsp; Put + stock <code>= C &minus; r/c</code> &nbsp;&middot;&nbsp; Straddle <code>= C + P</code>.<br>
+        Type answers to the cent (a leading <code>&minus;</code> or <code>-</code> gives a negative). No need for trailing zeros.
+      </div>
     </div>
-    <div class="givens" id="givens"></div>
-    <div class="ask"><span id="askLabel"></span> = <input id="answer" inputmode="decimal" autocomplete="off" spellcheck="false"><button type="button" id="pm" class="pm">&plusmn;</button></div>
-    <div class="tip">Correct answers advance automatically.</div>
+
+    <div id="game">
+      <div class="keybox">
+        Seconds left: <b id="time">120</b><br>
+        Score: <b id="score">0</b>
+      </div>
+      <div class="givens" id="givens"></div>
+      <div class="ask"><span id="askLabel"></span> = <input id="answer" inputmode="decimal" autocomplete="off" spellcheck="false"><button type="button" id="pm" class="pm">&plusmn;</button></div>
+      <div class="tip">Correct answers advance automatically.</div>
+    </div>
+
+    <div id="done">
+      <h2>Time's up!</h2>
+      <div class="final-lbl">Final score</div>
+      <div class="final" id="finalScore">0</div>
+      <div class="sess" id="sess"></div>
+      <button class="again" id="againBtn">Play again</button>
+      <button class="link" id="backBtn">Change settings</button>
+    </div>
+
   </div>
 
-  <!-- DONE -->
-  <div id="done">
-    <h2>Time's up!</h2>
-    <div class="final-lbl">Final score</div>
-    <div class="final" id="finalScore">0</div>
-    <div class="sess" id="sess"></div>
-    <button class="again" id="againBtn">Play again</button>
-    <button class="link" id="backBtn">Change settings</button>
+  <!-- ================= MOCK TAB ================= -->
+  <div id="tab-mock" class="tabpane" style="display:none">
+    <h1>Mock Mock Trading</h1>
+    <p class="intro">Market-making board. You&rsquo;re given r/c and the ATM straddle; buy-writes quote the two low strikes (isolating the OTM put, since the call is high-delta), and puts+stock quote the two high strikes (isolating the OTM call). Put deltas shown for each strike.</p>
+    <button class="start" id="dealBtn">Deal new scenario</button>
+
+    <div id="board" style="display:none">
+      <div class="board-cols">
+        <div class="col-left">
+          <div class="tape" id="tape"></div>
+          <table class="mkt" id="mkt"></table>
+          <button class="link" id="toggleDetail" style="text-align:left; margin-left:0">Show model detail</button>
+          <div id="detail" style="display:none"></div>
+        </div>
+        <div class="col-right">
+          <div id="quoteReq" style="display:none">
+            <div class="qask" id="qask"></div>
+            <input id="quoteInput" autocomplete="off" spellcheck="false" placeholder="8.40 @ 9.00 50 up ref 85.15">
+            <button id="quoteSubmit">Submit</button>
+            <div class="qfmt">Format: <code>bid @ ask size ref</code> &mdash; e.g. <code>8.40 @ 9.00 50 up ref 85.15</code> or <code>8.40 @ 9.00 30x50 ref 85.15</code><br>Nickels under $3, dimes at/above $3.</div>
+            <button class="link" id="skipMM" style="text-align:left; margin:6px 0 0">Skip market-making &rarr; customer orders</button>
+            <div id="quoteEcho"></div>
+            <div id="submitted"></div>
+            <div id="bbo"></div>
+            <div id="custWrap" style="display:none">
+              <div class="cust-hd">Customer order</div>
+              <div id="custOrder"></div>
+              <div class="act-row"><input id="actionInput" autocomplete="off" spellcheck="false" placeholder="4.00 bid for 50"><button id="actionSubmit">Respond</button></div>
+              <div class="action-fmt">Respond to the customer: <code>4.00 bid for 50</code> &nbsp;or&nbsp; <code>100 offered at 5.00</code> (or <code>@</code>)</div>
+              <div id="actionEcho"></div>
+              <div class="cust-hd" id="impactLbl" style="display:none; margin-top:12px">Next market move</div>
+              <div id="impactBar"><div id="impactFill"></div></div>
+              <button class="link" id="nextCust" style="text-align:left; margin-left:0">Next customer order</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-ladder">
+          <div class="ladder-title">Stock ladder <span id="lockBadge">shift-locked</span></div>
+          <div id="stockWarn"></div>
+          <div class="ladder-ctl">Order size <input id="clip" type="number" value="100" min="100" step="100"> <span class="ladder-hint">double-click to post &middot; right-click to cancel</span></div>
+          <div class="ladder-wrap" id="ladderWrap">
+            <table class="ladder">
+              <thead><tr>
+                <th>Buys</th><th>My bid</th><th>Bid</th><th>Price</th><th>Offer</th><th>My off</th><th>Sells</th>
+              </tr></thead>
+              <tbody id="ladderBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
 </div>
@@ -171,8 +313,23 @@
 (function(){
   var $ = function(id){ return document.getElementById(id); };
   function randint(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
+  function rnd(a,b){ return a + Math.random()*(b-a); }
   function fmt2(c){ return (c/100).toFixed(2); }
 
+  /* ---------- tab switching ---------- */
+  var tabBtns = [].slice.call(document.querySelectorAll('.tab'));
+  tabBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      tabBtns.forEach(function(b){ b.classList.remove('on'); });
+      btn.classList.add('on');
+      $('tab-drill').style.display = btn.dataset.tab === 'drill' ? 'block' : 'none';
+      $('tab-mock').style.display  = btn.dataset.tab === 'mock'  ? 'block' : 'none';
+    });
+  });
+
+  /* =====================================================
+     DRILL
+  ===================================================== */
   var cfg, current, score, timeLeft, timer, sessionBest = 0;
 
   function readCfg(){
@@ -206,8 +363,7 @@
   }
 
   function question(){
-    var modes = cfg.modes;
-    var m = modes[randint(0, modes.length-1)];
+    var m = cfg.modes[randint(0, cfg.modes.length-1)];
     var s = scenario();
     var base = [['S',fmt2(s.Sc)],['K',String(s.Kc/100)],['r/c',fmt2(s.rcc)]];
     if(m === 'parity'){
@@ -215,14 +371,11 @@
         ? {givens: base.concat([['P',fmt2(s.Pc)]]), label:'C', answer:s.Cc}
         : {givens: base.concat([['C',fmt2(s.Cc)]]), label:'P', answer:s.Pc};
     }
-    if(m === 'combo'){
-      return {givens: base, label:'C \u2212 P', answer:s.comboC};
-    }
+    if(m === 'combo'){ return {givens: base, label:'C \u2212 P', answer:s.comboC}; }
     if(m === 'straddle'){
       var leg = Math.random()<0.5 ? ['C',fmt2(s.Cc)] : ['P',fmt2(s.Pc)];
       return {givens: base.concat([leg]), label:'C + P', answer:s.straddleC};
     }
-    // bwps
     return Math.random()<0.5
       ? {givens: base.concat([['P',fmt2(s.Pc)]]), label:'Buy-write', answer:s.buywriteC}
       : {givens: base.concat([['C',fmt2(s.Cc)]]), label:'Put + stock', answer:s.putstockC};
@@ -236,7 +389,6 @@
     $('answer').value = '';
     $('answer').focus();
   }
-
   function next(){ current = question(); render(); }
 
   function check(){
@@ -244,9 +396,7 @@
     if(t==='' || t==='-' || t==='.' || t==='-.') return;
     var num = Number(t);
     if(isNaN(num)) return;
-    if(Math.round(num*100) === current.answer){
-      score++; $('score').textContent = score; next();
-    }
+    if(Math.round(num*100) === current.answer){ score++; $('score').textContent = score; next(); }
   }
 
   function start(){
@@ -255,16 +405,11 @@
     $('err').style.display='none';
     score = 0; timeLeft = cfg.dur;
     $('score').textContent = '0'; $('time').textContent = timeLeft;
-    $('config').style.display='none'; $('done').style.display='none';
-    $('game').style.display='block';
+    $('config').style.display='none'; $('done').style.display='none'; $('game').style.display='block';
     next();
     clearInterval(timer);
-    timer = setInterval(function(){
-      timeLeft--; $('time').textContent = timeLeft;
-      if(timeLeft <= 0) finish();
-    }, 1000);
+    timer = setInterval(function(){ timeLeft--; $('time').textContent = timeLeft; if(timeLeft<=0) finish(); }, 1000);
   }
-
   function finish(){
     clearInterval(timer);
     $('game').style.display='none'; $('done').style.display='block';
@@ -275,7 +420,7 @@
 
   $('answer').addEventListener('input', check);
   var pm = $('pm');
-  pm.addEventListener('mousedown', function(e){ e.preventDefault(); }); // keep keyboard up
+  pm.addEventListener('mousedown', function(e){ e.preventDefault(); });
   pm.addEventListener('click', function(){
     var el = $('answer');
     el.value = el.value.charAt(0) === '-' ? el.value.slice(1) : '-' + el.value;
@@ -283,8 +428,791 @@
   });
   $('startBtn').addEventListener('click', start);
   $('againBtn').addEventListener('click', start);
-  $('backBtn').addEventListener('click', function(){
-    $('done').style.display='none'; $('config').style.display='block';
+  $('backBtn').addEventListener('click', function(){ $('done').style.display='none'; $('config').style.display='block'; });
+
+  /* =====================================================
+     MOCK TRADING
+  ===================================================== */
+  function normCdf(x){
+    var t = 1/(1+0.2316419*Math.abs(x));
+    var d = 0.3989422804014327*Math.exp(-x*x/2);
+    var p = d*t*(0.31938153 + t*(-0.356563782 + t*(1.781477937 + t*(-1.821255978 + t*1.330274429))));
+    return x >= 0 ? 1-p : p;
+  }
+  function bs(F,K,T,vol){
+    var s = vol*Math.sqrt(T);
+    var d1 = (Math.log(F/K) + 0.5*vol*vol*T)/s;
+    var C = F*normCdf(d1) - K*normCdf(d1 - s);
+    return {C:C, P:C-(F-K), pd:normCdf(d1)-1};
+  }
+
+  function deal(){
+    var S = +(73.5 + Math.random()*23).toFixed(2);   // anywhere in 73.5 .. 96.5
+    var center = Math.round(S/5)*5;                   // ATM = nearest strike
+    var days = randint(25,40), T = days/365;
+    var baseVol = rnd(0.22,0.32), skew = rnd(0.002,0.004);
+    var rc = +rnd(0.05,0.18).toFixed(2);
+    var F = S + rc;
+    var strikes = [center-10, center-5, center, center+5, center+10];
+    var rows = strikes.map(function(K){
+      var vol = baseVol + skew*(center - K);
+      var o = bs(F,K,T,vol);
+      return {K:K, vol:vol, C:o.C, P:o.P, pd:o.pd, bw:o.P+rc, ps:o.C-rc, straddle:o.C+o.P};
+    });
+    return {center:center, S:S, days:days, baseVol:baseVol, rc:rc, rows:rows};
+  }
+
+  function renderBoard(g){
+    $('tape').innerHTML =
+      '<span>Stock <b>'+g.S.toFixed(2)+'</b></span>' +
+      '<span>r/c <b>'+g.rc.toFixed(2)+'</b></span>' +
+      '<span class="d">'+g.days+' days to expiry</span>';
+
+    var html = '<tr><th>Strike</th><th>Put &Delta;</th><th>Theo</th></tr>';
+    g.rows.forEach(function(r,i){
+      var role, val;
+      if(i<2){ role='B/W'; val=r.bw; }
+      else if(i===2){ role='Straddle'; val=r.straddle; }
+      else { role='P&amp;S'; val=r.ps; }
+      html += '<tr'+(i===2?' class="center"':'')+'><td>'+r.K+'</td>'
+            + '<td>'+r.pd.toFixed(2)+'</td>'
+            + '<td><span class="role">'+role+'</span><span class="rolev">'+val.toFixed(2)+'</span></td></tr>';
+    });
+    $('mkt').innerHTML = html;
+
+    var d = '<table class="mkt"><tr><th>K</th><th>Vol</th><th>Call</th><th>Put</th></tr>';
+    g.rows.forEach(function(r){
+      d += '<tr><td>'+r.K+'</td><td>'+(r.vol*100).toFixed(1)+'%</td><td>'+r.C.toFixed(2)+'</td><td>'+r.P.toFixed(2)+'</td></tr>';
+    });
+    $('detail').innerHTML = d + '</table>';
+
+    $('board').style.display = 'block';
+    $('detail').style.display = 'none';
+    $('toggleDetail').textContent = 'Show model detail';
+
+    mockGame = g;
+    buildLadder(g);
+    g.requests = buildRequests(g);
+    g.reqIndex = 0;
+    $('submitted').innerHTML = '';
+    $('bbo').innerHTML = ''; $('bbo').style.display = 'none';
+    $('custWrap').style.display = 'none'; $('custOrder').innerHTML = '';
+    $('quoteInput').style.display = '';
+    $('quoteSubmit').style.display = '';
+    $('skipMM').style.display = '';
+    $('quoteReq').style.display = 'block';
+    showRequest();
+  }
+
+  function genLiquidity(Sc){
+    function side(sign){
+      var c1 = randint(3000,4800), c2 = randint(5500,7500), c3 = randint(10000,15000);
+      function cumTarget(d){
+        if(d <= 7.5)  return c1 * d/7.5;
+        if(d <= 15)   return c1 + (c2-c1)*(d-7.5)/7.5;
+        if(d <= 22.5) return c2 + (c3-c2)*(d-15)/7.5;
+        return c3 + (c3-c2)*(d-22.5)/7.5;
+      }
+      var map = {}, d = randint(1,3), prevD = 0;
+      while(d <= 30){                                  // discrete orders at only some levels
+        var size = Math.round((cumTarget(d) - cumTarget(prevD))/100)*100;
+        if(size < 100) size = 100;
+        map[Sc + sign*d] = size;                       // size resting at this level
+        prevD = d; d += randint(2,5);
+      }
+      return map;
+    }
+    return { bid: side(-1), off: side(1) };
+  }
+
+  function buildLadder(g){
+    if(impactTimer){ clearTimeout(impactTimer); impactTimer=null; } pendingTarget=null;
+    if(stockTestTimer){ clearTimeout(stockTestTimer); stockTestTimer=null; }
+    if(resolutionTimer){ clearTimeout(resolutionTimer); resolutionTimer=null; }
+    if(dealerFillTimer){ clearTimeout(dealerFillTimer); dealerFillTimer=null; }
+    resetImpactBar();
+    g.Sc = Math.round(g.S*100);
+    g.mmFairC = g.Sc;
+    g.liq = genLiquidity(g.Sc);
+    g.myBid = {}; g.myOff = {}; g.myBuys = {}; g.mySells = {};
+    g.trading = false;
+    $('ladderWrap').classList.remove('armed');
+    renderLadder(g, true);
+  }
+  function midMarket(g){
+    function best(m1,m2,better){
+      var b=null;
+      [m1,m2].forEach(function(m){ Object.keys(m).forEach(function(k){ if(m[k]>0){ var p=+k; if(b===null||better(p,b)) b=p; } }); });
+      return b;
+    }
+    var bestBid = best(g.liq.bid, g.myBid, function(a,b){return a>b;});
+    var bestOff = best(g.liq.off, g.myOff, function(a,b){return a<b;});
+    if(bestBid!==null && bestOff!==null) return (bestBid+bestOff)/2;
+    return bestBid!==null ? bestBid : (bestOff!==null ? bestOff : g.Sc);
+  }
+  function centerOn(target){
+    var wrap=$('ladderWrap'), nearP=Math.round(target);
+    var row=$('ladderBody').querySelector('tr[data-p="'+nearP+'"]'); if(!row) return;
+    var rowH=row.offsetHeight;
+    wrap.scrollTop = row.offsetTop + (target-nearP)*rowH - wrap.clientHeight/2 + rowH/2;
+  }
+  function renderLadder(g, center){
+    var Sc = g.Sc, hi = Sc + 75, lo = Sc - 75, cum;
+    var bidCum = {}, offCum = {};
+    cum = 0;
+    for(var pb = hi; pb >= lo; pb--){ cum += (g.liq.bid[pb]||0) + (g.myBid[pb]||0); if(cum > 0) bidCum[pb] = cum; }
+    cum = 0;
+    for(var po = lo; po <= hi; po++){ cum += (g.liq.off[po]||0) + (g.myOff[po]||0); if(cum > 0) offCum[po] = cum; }
+    var fairRow = Math.round(midMarket(g));
+    var lockRow = (shiftHeld && lockMid != null) ? Math.round(lockMid) : null;
+    var rows = '';
+    for(var p = hi; p >= lo; p--){
+      var mb=g.myBid[p], mo=g.myOff[p], by=g.myBuys[p], se=g.mySells[p];
+      var cls = (p===fairRow ? ' here' : '') + (p===lockRow ? ' locked-lvl' : '');
+      rows += '<tr data-p="'+p+'"' + (cls ? ' class="'+cls.trim()+'"' : '') + '>'
+        + '<td class="buys">'+(by?by.toLocaleString():'')+'</td>'
+        + '<td class="mybid">'+(mb?mb.toLocaleString():'')+'</td>'
+        + '<td class="cbid">'+(bidCum[p]!=null?bidCum[p].toLocaleString():'')+'</td>'
+        + '<td class="px">'+(p/100).toFixed(2)+'</td>'
+        + '<td class="coff">'+(offCum[p]!=null?offCum[p].toLocaleString():'')+'</td>'
+        + '<td class="myoff">'+(mo?mo.toLocaleString():'')+'</td>'
+        + '<td class="sells">'+(se?se.toLocaleString():'')+'</td></tr>';
+    }
+    var wrap = $('ladderWrap'), st = wrap.scrollTop;
+    $('ladderBody').innerHTML = rows;
+    if(shiftHeld && lockMid != null) centerOn(lockMid);
+    else if(center) centerOn(midMarket(g));
+    else wrap.scrollTop = st;
+  }
+  function getClip(){ var v = Math.round((parseInt($('clip').value,10)||100)/100)*100; return Math.max(100, v); }
+  function bestStockBidOff(g){
+    var bb=null, bo=null;
+    Object.keys(g.liq.bid).forEach(function(k){ if(g.liq.bid[k]>0){var p=+k; if(bb===null||p>bb)bb=p;} });
+    Object.keys(g.liq.off).forEach(function(k){ if(g.liq.off[k]>0){var p=+k; if(bo===null||p<bo)bo=p;} });
+    return {bb:bb, bo:bo};
+  }
+  function custNotAggressive(g){   // customer's implied stock order isn't through the market -> nothing to do
+    var o=g.custOrder; if(!o || o.impliedFair==null) return false;
+    var impC=Math.round(o.impliedFair*100), m=bestStockBidOff(g);
+    if(o.stockBuy) return (m.bb!==null && impC <= m.bb);
+    return (m.bo!==null && impC >= m.bo);
+  }
+  function stockTradeWarning(g, side, priceC){
+    var o=g.custOrder; if(!o || o.impliedFair==null) return '';
+    var impC=Math.round(o.impliedFair*100);
+    if(custNotAggressive(g)) return 'Nothing to do \u2014 the customer isn\u2019t through the stock market, so there\u2019s no edge.';
+    if(o.stockBuy && side==='off') return 'Wrong direction \u2014 the customer is an implied stock buyer; selling stock is the opposite side.';
+    if(!o.stockBuy && side==='bid') return 'Wrong direction \u2014 the customer is an implied stock seller; buying stock is the opposite side.';
+    if(o.stockBuy && side==='bid' && priceC > impC) return 'Arbing yourself \u2014 bidding above the customer\u2019s implied bid.';
+    if(!o.stockBuy && side==='off' && priceC < impC) return 'Arbing yourself \u2014 offering below the customer\u2019s implied offer.';
+    return '';
+  }
+  function showStockWarn(msg){ var e=$('stockWarn'); if(!e) return; e.textContent=msg||''; e.style.display=msg?'block':'none'; }
+  function netStock(g){   // net long stock in shares (+ long, - short) from fills/tests
+    var b=0,s=0;
+    Object.keys(g.myBuys).forEach(function(k){ b+=g.myBuys[k]; });
+    Object.keys(g.mySells).forEach(function(k){ s+=g.mySells[k]; });
+    return b-s;
+  }
+  function hedgedTest(g, o, f){   // a stock test mitigates risk if filled stock (at a reasonable level) is >= 1/4 of the option
+    if(!o || o.impliedFair==null) return false;
+    var impC=Math.round(o.impliedFair*100), reasonable=0;
+    if(o.stockBuy){ Object.keys(g.myBuys).forEach(function(k){ if(+k<=impC) reasonable+=g.myBuys[k]; }); }   // bought at/below their level (didn't arb yourself)
+    else { Object.keys(g.mySells).forEach(function(k){ if(+k>=impC) reasonable+=g.mySells[k]; }); }            // sold at/above their level
+    return reasonable >= f*DELTA_MULT/4;   // >= 1/4 of the fill's delta
+  }
+  function reachRatio(g){   // order size vs the liquidity sitting between here and the cust's implied level
+    var o=g.custOrder; if(!o || o.impliedFair==null || !g.liq) return 0;
+    var impC=Math.round(o.impliedFair*100), liq=0;
+    if(o.stockBuy){ Object.keys(g.liq.off).forEach(function(k){ if(+k<=impC && g.liq.off[k]>0) liq+=g.liq.off[k]; }); }  // offers up to their level
+    else { Object.keys(g.liq.bid).forEach(function(k){ if(+k>=impC && g.liq.bid[k]>0) liq+=g.liq.bid[k]; }); }             // bids down to their level
+    return liq>0 ? (o.size*DELTA_MULT)/liq : 0;
+  }
+  function badFill(g){   // filling the cust is bad if the FINAL stock fair settles on the wrong side of their implied level
+    var o=g.custOrder; if(!o || o.impliedFair==null || g.finalFair==null) return false;
+    var fC=Math.round(g.finalFair*100), iC=Math.round(o.impliedFair*100);
+    return o.stockBuy ? (fC > iC) : (fC < iC);   // bid: stock ends above their bid; offer: ends below their offer
+  }
+  function postBid(p){
+    var g = mockGame; if(!g || !g.liq || !g.trading) return;
+    var remaining = getClip();
+    var lv = {};                                        // offers at price <= p, lowest first
+    Object.keys(g.myOff).forEach(function(k){ if(+k<=p && g.myOff[k]>0) lv[k]=1; });
+    Object.keys(g.liq.off).forEach(function(k){ if(+k<=p && g.liq.off[k]>0) lv[k]=1; });
+    Object.keys(lv).map(Number).sort(function(a,b){return a-b;}).forEach(function(op){
+      if(remaining<=0) return;
+      if(g.myOff[op]>0){ var x=Math.min(g.myOff[op],remaining); g.myOff[op]-=x; if(g.myOff[op]<=0) delete g.myOff[op]; remaining-=x; } // my offer: cancel out
+      if(remaining<=0) return;
+      if(g.liq.off[op]>0){ var f=Math.min(g.liq.off[op],remaining); g.liq.off[op]-=f; if(g.liq.off[op]<=0) delete g.liq.off[op]; g.myBuys[op]=(g.myBuys[op]||0)+f; remaining-=f; } // market: fill
+    });
+    if(remaining>0){ g.myBid[p]=(g.myBid[p]||0)+remaining; if(!impactTimer) scheduleStockTest(g); }
+    renderLadder(g);
+    showStockWarn(stockTradeWarning(g, 'bid', p));
+  }
+  function postOff(p){
+    var g = mockGame; if(!g || !g.liq || !g.trading) return;
+    var remaining = getClip();
+    var lv = {};                                        // bids at price >= p, highest first
+    Object.keys(g.myBid).forEach(function(k){ if(+k>=p && g.myBid[k]>0) lv[k]=1; });
+    Object.keys(g.liq.bid).forEach(function(k){ if(+k>=p && g.liq.bid[k]>0) lv[k]=1; });
+    Object.keys(lv).map(Number).sort(function(a,b){return b-a;}).forEach(function(bp){
+      if(remaining<=0) return;
+      if(g.myBid[bp]>0){ var x=Math.min(g.myBid[bp],remaining); g.myBid[bp]-=x; if(g.myBid[bp]<=0) delete g.myBid[bp]; remaining-=x; } // my bid: cancel out
+      if(remaining<=0) return;
+      if(g.liq.bid[bp]>0){ var f=Math.min(g.liq.bid[bp],remaining); g.liq.bid[bp]-=f; if(g.liq.bid[bp]<=0) delete g.liq.bid[bp]; g.mySells[bp]=(g.mySells[bp]||0)+f; remaining-=f; } // market: fill
+    });
+    if(remaining>0){ g.myOff[p]=(g.myOff[p]||0)+remaining; if(!impactTimer) scheduleStockTest(g); }
+    renderLadder(g);
+    showStockWarn(stockTradeWarning(g, 'off', p));
+  }
+  function cancelBid(p){ var g=mockGame; if(g && g.trading && g.myBid[p]){ delete g.myBid[p]; renderLadder(g); } }
+  function cancelOff(p){ var g=mockGame; if(g && g.trading && g.myOff[p]){ delete g.myOff[p]; renderLadder(g); } }
+
+  function makeReq(g,K,side){
+    var row = null; g.rows.forEach(function(r){ if(r.K===K) row=r; });
+    return { K:K, side:side, bw:row.bw, ps:row.ps, straddle:row.straddle,
+             theoTrue: side==='call' ? row.C : row.P, quote:null };
+  }
+
+  /* three requests, in order: highest-delta call, highest-delta put, then a third:
+     70% one of {center-5 call, center+5 put}, 30% one of {ATM call, ATM put}. 50/50 within each pair. */
+  function buildRequests(g){
+    var reqs = [ makeReq(g, g.center-10, 'call'), makeReq(g, g.center+10, 'put') ];
+    if(Math.random() < 0.70){
+      reqs.push(Math.random()<0.5 ? makeReq(g, g.center-5, 'call') : makeReq(g, g.center+5, 'put'));
+    } else {
+      reqs.push(Math.random()<0.5 ? makeReq(g, g.center, 'call') : makeReq(g, g.center, 'put'));
+    }
+    return reqs;
+  }
+
+  function showRequest(){
+    var g = mockGame;
+    if(g.reqIndex >= g.requests.length){
+      $('qask').textContent = 'Three markets received.';
+      $('quoteInput').style.display = 'none';
+      $('quoteSubmit').style.display = 'none';
+      revealBBO();
+      return;
+    }
+    var r = g.requests[g.reqIndex];
+    $('qask').textContent = 'Market in the ' + r.K + ' ' + r.side + '?  (' + (g.reqIndex+1) + ' of ' + g.requests.length + ')';
+    $('quoteInput').value = '';
+    $('quoteEcho').textContent = ''; $('quoteEcho').className = '';
+    $('quoteInput').focus();
+  }
+
+  /* ---- BBO reveal ---- */
+  var SIZES = [50,75,100,150,200], SIZEW = [1, 1.5, 2.5, 2.5, 2];
+  function weightedPick(vals, wts){
+    var tot=0; wts.forEach(function(w){ tot+=w; });
+    var x = Math.random()*tot, acc=0;
+    for(var i=0;i<vals.length;i++){ acc+=wts[i]; if(x<acc) return vals[i]; }
+    return vals[vals.length-1];
+  }
+  function pickWidth(K, center){
+    var d = Math.abs(K - center);
+    if(d === 0) return weightedPick([0.20,0.25,0.30,0.35], [35,15,35,15]); // ATM
+    var probs = d===10 ? [0.20,0.45,0.35]      // deep wings: 75c / 95p
+                       : [0.45,0.45,0.10];     // near wings: 80c / 90p
+    return weightedPick([0.40,0.50,0.60], probs);
+  }
+  function pickSizes(){
+    if(Math.random() < 0.60){ var s = weightedPick(SIZES, SIZEW); return [s,s]; }
+    var a = weightedPick(SIZES, SIZEW), b = weightedPick(SIZES, SIZEW);
+    while(b === a){ b = weightedPick(SIZES, SIZEW); }  // force distinct in the unequal branch
+    return [a,b];
+  }
+  function revealBBO(){
+    var g = mockGame;
+    var html = '<div class="hd">Market (BBO)</div>';
+    g.requests.forEach(function(r){
+      var w = pickWidth(r.K, g.center);
+      var theoC = Math.round(r.theoTrue*100);
+      var wC = Math.round(w*100);
+      var tick = r.theoTrue >= 3 ? 10 : 5;          // dimes at/above $3, nickels under
+      var bidC = Math.round((theoC - wC/2)/tick)*tick;   // snap both sides to the grid
+      var askC = Math.round((theoC + wC/2)/tick)*tick;
+      if(askC <= bidC) askC = bidC + tick;
+      // keep theo within the middle half: [bid + 1/4 W, ask - 1/4 W], nudging on-grid
+      var W = askC - bidC, guard = 0;
+      while(theoC < bidC + W/4 && guard++ < 50){ bidC -= tick; askC -= tick; }
+      while(theoC > askC - W/4 && guard++ < 50){ bidC += tick; askC += tick; }
+      var sz = pickSizes();
+      // fold my resting quote into the BBO: it can't show a worse price than mine,
+      // and where my price is on the BBO the size must be at least mine
+      var q = r.quote;
+      if(q){
+        var uBidC = Math.round(q.bid*100), uAskC = Math.round(q.ask*100);
+        if(uBidC > bidC){ bidC = uBidC; sz[0] = q.bidSize; }   // I improve the bid (alone)
+        else if(uBidC === bidC){ sz[0] += q.bidSize; }         // I join the bid: sizes add
+        if(uAskC < askC){ askC = uAskC; sz[1] = q.askSize; }   // I improve the offer (alone)
+        else if(uAskC === askC){ sz[1] += q.askSize; }         // I join the offer: sizes add
+      }
+      r.bbo = { bid:bidC/100, ask:askC/100, bidSize:sz[0], askSize:sz[1], width:(askC-bidC)/100 };
+      html += '<div class="row">' + r.K + ' ' + r.side + ': <b>'
+            + (bidC/100).toFixed(2) + ' @ ' + (askC/100).toFixed(2) + '</b>, ' + sz[0] + ' x ' + sz[1] + '</div>';
+    });
+    $('bbo').innerHTML = html;
+    $('bbo').style.display = 'block';
+    g.trading = true;
+    $('ladderWrap').classList.add('armed');
+    $('skipMM').style.display = 'none';
+    customerOrder();
+  }
+
+  /* ---- customer orders ---- */
+  var CUST_SIZES = [20,50,75,100,150,200,250,300,400];
+  var CUST_SIZEW = CUST_SIZES.map(function(s,i){ return (0.6 + i*0.12) * (0.85 + Math.random()*0.3); }); // skewed larger, perturbed
+  var CUST_SWEEP_W = [0.2,0.3,0.5,0.7,1.0,1.5,1.9,2.1,2.1]; // sweeps skew big, usually clear the BBO side
+  var SWEEP_BOOST = 0.30; // added chance a non-crossing option order still sweeps (~45% total)
+  function pickDisplacement(){
+    var r = Math.random();  // signed cents from theo; + = good to theo, - = bad
+    if(r < 0.10) return -(5 + Math.random()*5);   // bad by 5-10c
+    if(r < 0.18) return -(Math.random()*5);        // bad by 0-5c
+    if(r < 0.30) return (Math.random()*5);         // good by 0-5c
+    if(r < 0.60) return (5 + Math.random()*10);    // good by 5-15c
+    return (15 + Math.random()*15);                // good by 15-30c
+  }
+  function dispPrice(theo, side, tick){          // grid price displaced from theo, good/bad side preserved
+    var dC = pickDisplacement();
+    var raw = side==='buy' ? theo + dC/100 : theo - dC/100;
+    var theoC = Math.round(theo*100);
+    var priceC = Math.round(raw*100/tick)*tick;
+    if(side==='buy'){ if(dC>0 && priceC<theoC) priceC+=tick; if(dC<0 && priceC>=theoC) priceC-=tick; }
+    else { if(dC>0 && priceC>theoC) priceC-=tick; if(dC<0 && priceC<=theoC) priceC+=tick; }
+    return priceC;
+  }
+  function genCustomerOrder(g){
+    var isOption = Math.random() < 0.65;
+    var side = Math.random() < 0.5 ? 'buy' : 'sell';
+    if(isOption){
+      var elig = g.requests.filter(function(r){ return r.K !== g.center; }); // wings we quoted, not ATM
+      var r = elig[Math.floor(Math.random()*elig.length)];
+      var theo = r.theoTrue, tick = Math.abs(theo) >= 3 ? 10 : 5;
+      var priceC = dispPrice(theo, side, tick);
+      var oppC = Math.round((side==='buy' ? r.bbo.ask : r.bbo.bid) * 100);
+      var oppSize = side==='buy' ? r.bbo.askSize : r.bbo.bidSize;
+      var crosses = side==='buy' ? (priceC >= oppC) : (priceC <= oppC);
+      var sweep = crosses || (Math.random() < SWEEP_BOOST);
+      if(sweep){
+        var size = weightedPick(CUST_SIZES, CUST_SWEEP_W);      // bigger-skewed
+        var taken = Math.min(size, oppSize);
+        var resting = Math.max(0, size - oppSize);
+        return { isOption:true, label:r.K+' '+r.side, side:side, price:oppC/100, size:size,
+                 theo:theo, sweep:true, bboSize:oppSize, taken:taken, resting:resting, req:r };
+      }
+      return { isOption:true, label:r.K+' '+r.side, side:side, price:priceC/100,
+               size:weightedPick(CUST_SIZES, CUST_SIZEW), theo:theo, sweep:false, req:r };
+    }
+    var strikes = [g.center-10, g.center-5, g.center, g.center+5, g.center+10];
+    var K = strikes[Math.floor(Math.random()*5)];
+    var v = (g.S - K) + g.rc;                       // C - P value (may be negative)
+    var ctick = Math.abs(v) >= 3 ? 10 : 5;          // no BBO for combos
+    var priceC = dispPrice(v, side, ctick);
+    var label = K + ' combo', theo = v;             // default: C - P (calls over)
+    if(priceC < 0){                                 // never quote a combo negative -> puts over (P - C)
+      priceC = -priceC;
+      side = side === 'buy' ? 'sell' : 'buy';       // a calls-over bid is a puts-over offer
+      label = K + ' puts over combo';
+      theo = -v;
+    }
+    return { isOption:false, label:label, side:side, price:priceC/100,
+             size:weightedPick(CUST_SIZES, CUST_SIZEW), theo:theo, sweep:false };
+  }
+  function displayCustomerOrder(o){
+    var px = o.price.toFixed(2), inst = 'of the ' + o.label, html;
+    if(o.sweep){
+      var verb = o.side==='buy' ? 'buys' : 'sells';
+      var prep = o.side==='buy' ? 'for' : 'at';
+      var takeSide = o.side==='buy' ? 'offer' : 'bid';
+      html = '<b>Customer ' + verb + ' ' + o.size + '</b> ' + inst + ' <b>' + prep + ' ' + px + '</b>';
+      if(o.resting > 0){
+        var rest = o.side==='buy'
+          ? 'rests <b>' + px + ' bid for ' + o.resting + '</b>'   // bid FOR
+          : 'rests <b>' + o.resting + ' at ' + px + '</b>';       // offer AT
+        html += ' &mdash; takes all ' + o.bboSize + ' on the ' + takeSide + ', ' + rest;
+      } else {
+        html += ' &mdash; takes ' + o.taken + ' of ' + o.bboSize + ' on the ' + takeSide;
+      }
+    } else {  // passive resting order, no trade
+      html = o.side === 'buy'
+        ? '<b>Customer bids ' + px + '</b> for ' + o.size + ' ' + inst      // bid FOR
+        : '<b>Customer offers ' + o.size + '</b> ' + inst + ' <b>at ' + px + '</b>';  // offer AT
+    }
+    $('custOrder').innerHTML = html;
+    $('actionInput').value=''; $('actionEcho').textContent=''; $('actionEcho').className=''; showStockWarn('');
+    $('custWrap').style.display = 'block';
+  }
+  function parseAction(str){
+    var s = str.trim();
+    var b = s.match(/^([0-9]*\.?[0-9]+)\s*bid\s*(?:for\s*)?([0-9]+)$/i);              // "4.00 bid for 50"
+    if(b) return { side:'bid', price:parseFloat(b[1]), size:parseInt(b[2],10) };
+    var o = s.match(/^([0-9]+)\s*(?:offer(?:ed)?\s*)?(?:at|@)\s*([0-9]*\.?[0-9]+)$/i); // "100 offered at 5.00"
+    if(o) return { side:'offer', size:parseInt(o[1],10), price:parseFloat(o[2]) };
+    return null;
+  }
+  function submitAction(){
+    var g = mockGame, o = g && g.custOrder, echo = $('actionEcho');
+    if(!g || !o) return;
+    var a = parseAction($('actionInput').value);
+    if(!a){ echo.className='bad'; echo.textContent='Couldn\u2019t read that. Try  4.00 bid for 50  or  100 offered at 5.00'; return; }
+    if(o.remaining==null) o.remaining = o.sweep ? (o.resting||0) : o.size;
+    if(o.remaining<=0){ echo.className=''; echo.textContent='Nothing left of the customer order to trade.'; return; }
+    var custBidding = (o.side==='buy'), pxC = Math.round(o.price*100), myC = Math.round(a.price*100);
+    var noEdge = custNotAggressive(g), riskyReach = !noEdge && reachRatio(g) >= 0.8;
+    function fillLbl(f){   // [class, warning] for a fill of f contracts
+      if(noEdge) return ['bad','  \u26a0 No edge \u2014 the customer isn\u2019t through the stock market.'];
+      var hedged = hedgedTest(g, o, f);   // did a stock test (filled at a reasonable level, >= 1/4 the size) cover this?
+      if(riskyReach && hedged) return ['good','  \u2713 Covered \u2014 your stock test hedges this; no longer risky.'];
+      if(riskyReach) return ['warn','  \u26a0 Risky fill \u2014 little liquidity up to the customer\u2019s level for this size, and you haven\u2019t stock-tested; the stock may run past it.'];
+      return ['good',''];
+    }
+    if(a.side==='offer' && custBidding){
+      if(myC <= pxC){
+        var f=Math.min(a.size,o.remaining); o.remaining-=f; var L=fillLbl(f);
+        echo.className=L[0]; echo.textContent='\u2713 Sold '+f+' '+o.label+' at '+o.price.toFixed(2)+' to the customer'+(o.remaining>0?'  ('+o.remaining+' left)':'  \u2014 customer done')+'.'+L[1];
+      } else { echo.className=''; echo.textContent='Countered at '+a.price.toFixed(2)+' \u2014 above the customer\u2019s '+o.price.toFixed(2)+' bid, no trade.'; }
+    } else if(a.side==='bid' && !custBidding){
+      if(myC >= pxC){
+        var f2=Math.min(a.size,o.remaining); o.remaining-=f2; var L2=fillLbl(f2);
+        echo.className=L2[0]; echo.textContent='\u2713 Bought '+f2+' '+o.label+' at '+o.price.toFixed(2)+' from the customer'+(o.remaining>0?'  ('+o.remaining+' left)':'  \u2014 customer done')+'.'+L2[1];
+      } else { echo.className=''; echo.textContent='Countered at '+a.price.toFixed(2)+' \u2014 below the customer\u2019s '+o.price.toFixed(2)+' offer, no trade.'; }
+    } else {
+      echo.className=''; echo.textContent='Same side as the customer \u2014 to trade you need to '+(custBidding?'offer':'bid')+'.';
+    }
+  }
+  function optTheoAt(r, fair, center, rc){                // option theo at a given fair, combos held constant
+    if(r.K < center) return r.bw + (fair - r.K);
+    if(r.K > center) return r.ps + (r.K - fair);
+    return r.side==='call' ? (r.straddle + (fair - r.K) + rc)/2 : (r.straddle - (fair - r.K) - rc)/2;
+  }
+  function recenterBBO(r){                                // re-center a revealed BBO on its new theo, keep width/sizes
+    var theoC = Math.round(r.theoTrue*100), wC = Math.round(r.bbo.width*100);
+    var tick = r.theoTrue >= 3 ? 10 : 5;
+    var bidC = Math.round((theoC - wC/2)/tick)*tick, askC = Math.round((theoC + wC/2)/tick)*tick;
+    if(askC <= bidC) askC = bidC + tick;
+    var W = askC - bidC, guard = 0;
+    while(theoC < bidC + W/4 && guard++<50){ bidC-=tick; askC-=tick; }
+    while(theoC > askC - W/4 && guard++<50){ bidC+=tick; askC+=tick; }
+    r.bbo.bid = bidC/100; r.bbo.ask = askC/100;
+  }
+  function regenBBO(r, center){          // fresh width + sizes around the current theo
+    var w = pickWidth(r.K, center);
+    var theoC = Math.round(r.theoTrue*100), wC = Math.round(w*100);
+    var tick = r.theoTrue >= 3 ? 10 : 5;
+    var bidC = Math.round((theoC - wC/2)/tick)*tick, askC = Math.round((theoC + wC/2)/tick)*tick;
+    if(askC <= bidC) askC = bidC + tick;
+    var W = askC - bidC, guard = 0;
+    while(theoC < bidC + W/4 && guard++<50){ bidC-=tick; askC-=tick; }
+    while(theoC > askC - W/4 && guard++<50){ bidC+=tick; askC+=tick; }
+    var sz = pickSizes();
+    r.bbo = { bid:bidC/100, ask:askC/100, bidSize:sz[0], askSize:sz[1], width:(askC-bidC)/100 };
+  }
+  function renderBBODisplay(g){
+    var html = '<div class="hd">Market (BBO)</div>';
+    g.requests.forEach(function(r){ if(!r.bbo) return;
+      html += '<div class="row">'+r.K+' '+r.side+': <b>'+r.bbo.bid.toFixed(2)+' @ '+r.bbo.ask.toFixed(2)+'</b>, '+r.bbo.bidSize+' x '+r.bbo.askSize+'</div>'; });
+    $('bbo').innerHTML = html;
+  }
+  function repriceForOrder(g, fair){    // reprice theos/BBOs at a fair WITHOUT moving the ladder
+    g.S = +fair.toFixed(2);
+    g.requests.forEach(function(r){ r.theoTrue = optTheoAt(r, g.S, g.center, g.rc); if(r.bbo) recenterBBO(r); });
+    renderBBODisplay(g);
+    $('tape').innerHTML = '<span>Stock <b>'+g.S.toFixed(2)+'</b></span><span>r/c <b>'+g.rc.toFixed(2)+'</b></span><span class="d">'+g.days+' days to expiry</span>';
+  }
+  function setFair(g, fair){ repriceForOrder(g, fair); g.Sc = Math.round(g.S*100); }
+  var DELTA_MULT = 100;   // option/combo size -> stock-equivalent for the size/liquidity ratio
+  function impactedFair(g, o, currentFair){
+    var dsign = o.isOption ? (o.req.side==='call' ? 1 : -1)
+                           : (o.label.indexOf('puts over')>=0 ? -1 : 1);
+    var impliedFair = currentFair + (o.price - o.theo)/dsign;         // where theo == cust price
+    var stockBuy = (o.side==='buy' && dsign>0) || (o.side==='sell' && dsign<0);
+    // only when the implied fair is through current fair on the pressure side
+    if(stockBuy ? (impliedFair <= currentFair) : (impliedFair >= currentFair)) return currentFair;
+    var sideMap = stockBuy ? g.liq.off : g.liq.bid, sideLiq = 0;      // everything on that side
+    Object.keys(sideMap).forEach(function(k){ sideLiq += sideMap[k]; });
+    if(sideLiq <= 0) return currentFair;
+    var r = (o.size * DELTA_MULT) / sideLiq, rp = Math.pow(r, 1.2);
+    o.impactR = r;                         // size vs liquidity, reused to judge undershoot accuracy
+    var f = 1.2 * rp / (rp + 1.45);        // big orders often stop short of implied; overshoot still possible
+    f *= 0.7 + Math.random()*0.65;         // wider, slightly down-skewed randomness
+    return +(currentFair + f * (impliedFair - currentFair)).toFixed(2);
+  }
+  var impactTimer = null, pendingTarget = null, resolutionTimer = null, dealerFillTimer = null;
+  function fillProb(aggrCents){ return 1/(1 + Math.exp(-0.45*(aggrCents - 1))); }  // cents through fair
+  function mmFills(g){
+    var fairC = (g.mmFairC != null) ? g.mmFairC : g.Sc;
+    Object.keys(g.myBid).map(Number).forEach(function(p){
+      if(g.myBid[p]>0 && Math.random() < fillProb(p - fairC)){
+        g.myBuys[p]=(g.myBuys[p]||0)+g.myBid[p]; delete g.myBid[p];
+      }
+    });
+    Object.keys(g.myOff).map(Number).forEach(function(p){
+      if(g.myOff[p]>0 && Math.random() < fillProb(fairC - p)){
+        g.mySells[p]=(g.mySells[p]||0)+g.myOff[p]; delete g.myOff[p];
+      }
+    });
+  }
+  var stockTestTimer = null;
+  function scheduleStockTest(g){
+    if(stockTestTimer) clearTimeout(stockTestTimer);
+    stockTestTimer = setTimeout(function(){
+      stockTestTimer = null;
+      if(mockGame===g && g.trading){ mmFills(g); renderLadder(g); }
+    }, 1200 + Math.floor(Math.random()*600));   // ~1.5s
+  }
+  function crossFills(g){
+    // new offers crossing my resting bids -> I buy (at my bid price)
+    Object.keys(g.myBid).map(Number).sort(function(a,b){return b-a;}).forEach(function(bp){
+      if(!(g.myBid[bp]>0)) return;
+      Object.keys(g.liq.off).map(Number).filter(function(op){return op<=bp && g.liq.off[op]>0;}).sort(function(a,b){return a-b;}).forEach(function(op){
+        if(g.myBid[bp]<=0) return;
+        var f=Math.min(g.myBid[bp], g.liq.off[op]);
+        g.liq.off[op]-=f; if(g.liq.off[op]<=0) delete g.liq.off[op];
+        g.myBid[bp]-=f; g.myBuys[bp]=(g.myBuys[bp]||0)+f;
+      });
+      if(g.myBid[bp]<=0) delete g.myBid[bp];
+    });
+    // new bids crossing my resting offers -> I sell (at my offer price)
+    Object.keys(g.myOff).map(Number).sort(function(a,b){return a-b;}).forEach(function(op){
+      if(!(g.myOff[op]>0)) return;
+      Object.keys(g.liq.bid).map(Number).filter(function(bp){return bp>=op && g.liq.bid[bp]>0;}).sort(function(a,b){return b-a;}).forEach(function(bp){
+        if(g.myOff[op]<=0) return;
+        var f=Math.min(g.myOff[op], g.liq.bid[bp]);
+        g.liq.bid[bp]-=f; if(g.liq.bid[bp]<=0) delete g.liq.bid[bp];
+        g.myOff[op]-=f; g.mySells[op]=(g.mySells[op]||0)+f;
+      });
+      if(g.myOff[op]<=0) delete g.myOff[op];
+    });
+  }
+  function startImpactBar(ms){
+    var fill=$('impactFill');
+    $('impactBar').style.display='block'; $('impactLbl').style.display='block';
+    fill.style.transition='none'; fill.style.width='0%';
+    fill.offsetWidth;  // reflow so the transition takes
+    fill.style.transition='width '+ms+'ms linear'; fill.style.width='100%';
+  }
+  function resetImpactBar(){
+    var fill=$('impactFill');
+    fill.style.transition='none'; fill.style.width='0%';
+    $('impactBar').style.display='none'; $('impactLbl').style.display='none';
+  }
+  function reshapeAroundMyOrders(g){   // market never quotes through my resting order -> no crossed book
+    var myBidMax=null; Object.keys(g.myBid).forEach(function(k){ if(g.myBid[k]>0){var p=+k; if(myBidMax===null||p>myBidMax)myBidMax=p;} });
+    if(myBidMax!==null){ var mv=0; Object.keys(g.liq.off).map(Number).filter(function(op){return op<=myBidMax;}).forEach(function(op){ mv+=g.liq.off[op]; delete g.liq.off[op]; }); if(mv>0){ var l=myBidMax+1; g.liq.off[l]=(g.liq.off[l]||0)+mv; } }
+    var myOffMin=null; Object.keys(g.myOff).forEach(function(k){ if(g.myOff[k]>0){var p=+k; if(myOffMin===null||p<myOffMin)myOffMin=p;} });
+    if(myOffMin!==null){ var mv2=0; Object.keys(g.liq.bid).map(Number).filter(function(bp){return bp>=myOffMin;}).forEach(function(bp){ mv2+=g.liq.bid[bp]; delete g.liq.bid[bp]; }); if(mv2>0){ var l2=myOffMin-1; g.liq.bid[l2]=(g.liq.bid[l2]||0)+mv2; } }
+  }
+  function moveFairAndRefresh(g, fair){
+    g.S = +fair.toFixed(2); g.Sc = Math.round(g.S*100);
+    g.requests.forEach(function(r){ r.theoTrue = optTheoAt(r, g.S, g.center, g.rc); if(r.bbo) regenBBO(r, g.center); }); // reprice + fresh option market, one pass
+    renderBBODisplay(g);          // renders once (was twice: setFair's repriceForOrder + here)
+    $('tape').innerHTML = '<span>Stock <b>'+g.S.toFixed(2)+'</b></span><span>r/c <b>'+g.rc.toFixed(2)+'</b></span><span class="d">'+g.days+' days to expiry</span>';
+    g.liq = genLiquidity(g.Sc);   // market liquidity updates; my orders/fills persist
+    mmFills(g);                   // fill resting orders vs the FINAL value (g.mmFairC)
+    reshapeAroundMyOrders(g);     // quote around any survivors so the book never crosses my order
+    renderLadder(g, true);
+  }
+  function applyImpact(g, targetFair){
+    resetImpactBar();
+    if(stockTestTimer){ clearTimeout(stockTestTimer); stockTestTimer=null; }
+    moveFairAndRefresh(g, targetFair);
+    startResolutionLoading(g);    // resolution already predetermined at order arrival
+  }
+  function startResolutionLoading(g){
+    var delay = g.secondDelay || (6000 + Math.floor(Math.random()*4000));   // 6-10s, identical bar regardless of outcome
+    startImpactBar(delay);
+    resolutionTimer = setTimeout(function(){
+      resolutionTimer = null;
+      if(mockGame===g && g.trading){ applyResolution(g); }   // single resolution, no further cycles
+    }, delay);
+  }
+  function applyResolution(g){
+    resetImpactBar();
+    if(stockTestTimer){ clearTimeout(stockTestTimer); stockTestTimer=null; }
+    if(g.resolution==='move'){
+      moveFairAndRefresh(g, g.finalFair);
+    } else if(g.resolution==='fill'){
+      // second period is over; if it was good to fill and you didn't take it, another dealer does now
+      if(g.custOrder && g.custOrder.remaining>0){ g.custOrder.remaining=0; $('actionEcho').className=''; $('actionEcho').textContent='Customer order traded away by another dealer.'; }
+    }
+    // 'stay': stock stays, nothing to fill
+  }
+  function customerOrder(){
+    var g = mockGame; if(!g) return;
+    if(impactTimer){ clearTimeout(impactTimer); impactTimer=null; if(pendingTarget!=null){ applyImpact(g, pendingTarget); pendingTarget=null; } } // flush a still-pending impact (may set a resolution timer)
+    if(resolutionTimer){ clearTimeout(resolutionTimer); resolutionTimer=null; }   // ...then clear it and any others
+    if(dealerFillTimer){ clearTimeout(dealerFillTimer); dealerFillTimer=null; }
+    if(stockTestTimer){ clearTimeout(stockTestTimer); stockTestTimer=null; }
+    g.myBid = {}; g.myOff = {}; g.myBuys = {}; g.mySells = {};   // stock tests only carry within one order; each new order is a fresh round
+    var fair = +(midMarket(g)/100).toFixed(2);
+    repriceForOrder(g, fair);                       // price order off current fair
+    renderLadder(g);                                // show the fresh (cleared) ladder
+    var o = genCustomerOrder(g); mockGame.custOrder = o;
+    var ds = o.isOption ? (o.req.side==='call'?1:-1) : (o.label.indexOf('puts over')>=0?-1:1);
+    o.impliedFair = +(fair + (o.price - o.theo)/ds).toFixed(2);       // fixed stock level the cust price implies
+    o.stockBuy = (o.side==='buy' && ds>0) || (o.side==='sell' && ds<0);
+    o.remaining = o.sweep ? (o.resting||0) : o.size;
+    // predetermine the whole path up front so the MMs can price stock tests off the FINAL value from the start
+    var interFair = impactedFair(g, o, fair);                        // first-move (undershoot) target; sets o.impactR
+    var gap = o.impliedFair - interFair;
+    var mispriced = (o.stockBuy ? gap > 0.02 : gap < -0.02);
+    var finalFair, resolution;
+    if(mispriced){
+      var rr=(o.impactR!=null)?o.impactR:1, rp2=Math.pow(rr,1.5), pMove=Math.max(0.04,Math.min(0.85,rp2/(rp2+1)));
+      if(Math.random()<pMove){                                                // stock catches up, and sometimes runs past
+        resolution='move';
+        var ro=Math.pow(rr,1.6), pOver=Math.max(0.03, Math.min(0.9, ro/(ro+0.6)));  // mild size scaling; pMove already suppresses small-lot moves
+        var os = (Math.random()<pOver) ? (2 + Math.floor(Math.random()*9))/100 : 0;
+        finalFair = +(o.impliedFair + (o.stockBuy ? os : -os)).toFixed(2);
+      }
+      else { resolution='fill'; finalFair=interFair; }                        // another dealer takes it, stock stays
+    } else { resolution='stay'; finalFair=interFair; }
+    g.interFair=interFair; g.finalFair=finalFair; g.resolution=resolution;
+    g.mmFairC = Math.round(finalFair*100);                           // MMs judge my tests against the final value throughout
+    displayCustomerOrder(o);
+    pendingTarget = interFair;                                       // first move lands here after the delay
+    var firstDelay = 8000 + Math.floor(Math.random()*6000);   // 8-14s (first move)
+    g.secondDelay = 6000 + Math.floor(Math.random()*4000);    // 6-10s (resolution), fixed up front
+    impactTimer = setTimeout(function(){
+      impactTimer=null;
+      if(mockGame===g && g.trading && pendingTarget!=null){ var t=pendingTarget; pendingTarget=null; applyImpact(g, t); }
+    }, firstDelay);
+    startImpactBar(firstDelay);
+  }
+
+  /* ---- parse "8.40 @ 9.00 50 up" / "8.40 @ 9.00 30x50" ---- */
+  function parseQuote(str){
+    var s = str.trim();
+    var ref = null;
+    var rm = s.match(/\s+ref\s+([0-9]*\.?[0-9]+)\s*$/i);
+    if(rm){ ref = parseFloat(rm[1]); s = s.slice(0, rm.index).trim(); }
+    var m = s.match(/^([0-9]*\.?[0-9]+)\s*@\s*([0-9]*\.?[0-9]+)\s+(.+)$/);
+    if(!m) return null;
+    var bid = parseFloat(m[1]), ask = parseFloat(m[2]);
+    if(isNaN(bid) || isNaN(ask)) return null;
+    var sz = m[3].trim(), bidSize, askSize;
+    var up = sz.match(/^([0-9]+)\s*up$/i);
+    var byx = sz.match(/^([0-9]+)\s*x\s*([0-9]+)$/i);
+    if(up){ bidSize = askSize = parseInt(up[1],10); }
+    else if(byx){ bidSize = parseInt(byx[1],10); askSize = parseInt(byx[2],10); }
+    else return null;
+    return { bid:bid, ask:ask, bidSize:bidSize, askSize:askSize, ref:ref };
+  }
+
+  function submitQuote(){
+    var g = mockGame, echo = $('quoteEcho');
+    if(!g || g.reqIndex >= g.requests.length) return;
+    var q = parseQuote($('quoteInput').value);
+    if(!q){
+      echo.className = 'bad';
+      echo.textContent = 'Couldn\u2019t read that. Use e.g.  8.40 @ 9.00 50 up ref 85.15';
+      return;
+    }
+    if(q.ref == null){
+      echo.className = 'bad';
+      echo.textContent = 'Include a stock ref, e.g.  8.40 @ 9.00 50 up ref 85.15';
+      return;
+    }
+    var r = g.requests[g.reqIndex];
+
+    // theo at your ref, holding buy-write / P&S / straddle constant (given)
+    var theo;
+    if(r.K < g.center){          // low strike: quoting the call, buy-write held constant
+      theo = r.bw + (q.ref - r.K);
+    } else if(r.K > g.center){   // high strike: quoting the put, P&S held constant
+      theo = r.ps + (r.K - q.ref);
+    } else {                     // ATM: straddle held constant
+      theo = r.side === 'call' ? (r.straddle + (q.ref - r.K) + g.rc)/2
+                               : (r.straddle - (q.ref - r.K) - g.rc)/2;
+    }
+
+    // tick per price: nickels under $3, dimes at/above $3
+    function onGrid(x){ return Math.round(x*100) % (x >= 3 ? 10 : 5) === 0; }
+    if(!onGrid(q.bid) || !onGrid(q.ask)){
+      echo.className = 'bad';
+      echo.textContent = 'Off-grid \u2014 nickels under $3, dimes at/above $3.';
+      $('quoteInput').focus();
+      return;
+    }
+
+    // must be centered: theo within [bid + 1/4 width, ask - 1/4 width]
+    var width = q.ask - q.bid;
+    var lo = q.bid + 0.25*width, hi = q.ask - 0.25*width;
+    if(!(theo >= lo && theo <= hi)){
+      echo.className = 'bad';
+      echo.textContent = 'Off-market \u2014 requote the ' + r.K + ' ' + r.side + '.';
+      $('quoteInput').focus();
+      return; // force requote; do not advance
+    }
+
+    r.quote = q; r.theo = theo;
+    echo.className = ''; echo.textContent = '';
+
+    var list = $('submitted');
+    if(!list.querySelector('.hd')){ list.innerHTML = '<div class="hd">Your markets</div>'; }
+    var line = document.createElement('div');
+    line.className = 'row';
+    line.innerHTML = r.K + ' ' + r.side + ': <b>' + q.bid.toFixed(2) + ' @ ' + q.ask.toFixed(2) + '</b>, '
+      + q.bidSize + ' x ' + q.askSize + ' ref ' + q.ref.toFixed(2);
+    list.appendChild(line);
+
+    g.reqIndex++;
+    showRequest();
+  }
+
+  var mockGame = null;
+  $('dealBtn').addEventListener('click', function(){ renderBoard(deal()); });
+  $('nextCust').addEventListener('click', customerOrder);
+  $('actionSubmit').addEventListener('click', submitAction);
+  $('actionInput').addEventListener('keydown', function(e){ if(e.key==='Enter') submitAction(); });
+  $('skipMM').addEventListener('click', function(){
+    var g = mockGame; if(!g || g.trading) return;
+    g.reqIndex = g.requests.length;
+    $('qask').textContent = 'Skipped market-making.';
+    $('quoteInput').style.display = 'none';
+    $('quoteSubmit').style.display = 'none';
+    revealBBO();
+  });
+  var shiftHeld = false, lockMid = null;
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Shift' && !shiftHeld){
+      shiftHeld=true;
+      if(mockGame && mockGame.liq && mockGame.trading){
+        lockMid=midMarket(mockGame);
+        $('ladderWrap').classList.add('locked'); $('lockBadge').style.display='inline-block';
+        renderLadder(mockGame);
+      }
+    }
+  });
+  document.addEventListener('keyup', function(e){
+    if(e.key==='Shift'){
+      shiftHeld=false; lockMid=null;
+      $('ladderWrap').classList.remove('locked'); $('lockBadge').style.display='none';
+      if(mockGame && mockGame.liq) renderLadder(mockGame);
+    }
+  });
+  $('ladderWrap').addEventListener('dblclick', function(e){
+    var td = e.target.closest ? e.target.closest('td') : null; if(!td) return;
+    var p = +td.parentNode.getAttribute('data-p'); if(!p) return;
+    if(td.classList.contains('mybid')) postBid(p);
+    else if(td.classList.contains('myoff')) postOff(p);
+  });
+  $('ladderWrap').addEventListener('contextmenu', function(e){
+    var td = e.target.closest ? e.target.closest('td') : null; if(!td) return;
+    if(td.classList.contains('mybid') || td.classList.contains('myoff')){
+      e.preventDefault();
+      var p = +td.parentNode.getAttribute('data-p');
+      if(td.classList.contains('mybid')) cancelBid(p); else cancelOff(p);
+    }
+  });
+  $('quoteSubmit').addEventListener('click', submitQuote);
+  $('quoteInput').addEventListener('keydown', function(e){ if(e.key === 'Enter') submitQuote(); });
+  $('toggleDetail').addEventListener('click', function(){
+    var open = $('detail').style.display === 'none';
+    $('detail').style.display = open ? 'block' : 'none';
+    $('toggleDetail').textContent = open ? 'Hide model detail' : 'Show model detail';
   });
 })();
 </script>
