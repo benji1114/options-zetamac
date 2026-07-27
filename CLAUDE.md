@@ -56,6 +56,10 @@ Whenever you touch the impact/resolution/risk math, re-run a Monte-Carlo to conf
 
 This is the bulk of the code. The flow per scenario: **deal → make 3 markets (or Skip) → customer orders arrive one at a time → you trade the stock ladder and/or respond to the customer**.
 
+**Difficulty** (`diffCfg`, read live from the radios above the Deal button): only affects the first- and second-move delays, and whether the pre-move loading bar is visible. Hard mode is faster **and** hides the countdown — you get no visual cue for when the next move fires. Read fresh per call, so mid-order changes take effect on the next timer/bar.
+
+**Graceful refresh:** on every mode, `moveFairAndRefresh` triggers a brief `fairPulse` on the tape and BBO values and smooth-scrolls the ladder to the new center, so the redraw doesn't feel like a hard flash.
+
 ### Core invariant: constant combos
 
 `deal()` uses a Black–Scholes engine (`normCdf`, `bs`) with a put skew to set initial call/put prices and deltas. **After the deal, the buy-write (`bw = P + r/c`), put+stock (`ps = C − r/c`), and straddle (`C + P`) are held CONSTANT.** As the stock moves, option theos are re-derived *purely by parity* — never re-run through Black–Scholes.
@@ -158,8 +162,9 @@ Both `custNotAggressive` and `reachRatio` read from `g.snapLiq`, a **frozen snap
 | First-move impact | `f = 1.2·r^1.2/(r^1.2+1.45)·(0.7+rand·0.65)` | `impactedFair` |
 | P(stock moves) | `r^1.5/(r^1.5+1)`, clamp .04–.85 | `customerOrder` |
 | P(move overshoots) | `r^1.6/(r^1.6+0.6)`, clamp .03–.9; 2–10c past | `customerOrder` |
-| First-move delay | 8–14s | `customerOrder` |
-| Resolution delay | 6–10s | `customerOrder` (`secondDelay`) |
+| First-move delay | easy 15–24s · medium 8–14s · hard 4–7s | `customerOrder` (via `diffCfg`) |
+| Resolution delay | easy 12–18s · medium 6–10s · hard 3–6s | `customerOrder` (`secondDelay`, via `diffCfg`) |
+| Loading bar | shown on easy/medium; **hidden on hard** | `startImpactBar` reads `diffCfg().hideBar` |
 | Stock-test response | ~1.5s | `scheduleStockTest` |
 | MM fill prob | `1/(1+exp(-0.8·aggr))` (aggr = cents through final fair) | `fillProb` |
 | Risk threshold | `reachRatio ≥ 1` | `submitAction` |

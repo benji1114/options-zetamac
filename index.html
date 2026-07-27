@@ -120,6 +120,12 @@
   #custOrder b{font-weight:bold}
   #impactBar{height:7px; background:#ececec; border-radius:4px; overflow:hidden; display:none; max-width:360px; margin-top:5px}
   #impactFill{height:100%; width:0%; background:#1b6b3a; border-radius:4px}
+  .difficulty{font-size:14px; color:#555; margin:14px 0 18px}
+  .difficulty label{margin-right:14px; cursor:pointer; color:#000}
+  .difficulty input{margin-right:5px; vertical-align:middle}
+  @keyframes fairPulse { 0%{background:#fff3cd} 100%{background:transparent} }
+  .tape b, #bbo .row b{border-radius:2px; padding:0 2px; margin:0 -2px}
+  .tape.fair-pulse b, #bbo.fair-pulse .row b{animation:fairPulse .75s ease-out}
   .act-row{margin-top:12px}
   #actionInput{font:inherit; font-size:16px; padding:7px 10px; width:210px; max-width:66%; border:1px solid #888; border-radius:4px; font-variant-numeric:tabular-nums}
   #actionInput:focus{outline:2px solid #6a9bd8; border-color:#6a9bd8}
@@ -257,6 +263,11 @@
   <div id="tab-mock" class="tabpane" style="display:none">
     <h1>Mock Mock Trading</h1>
     <p class="intro">Market-making board. You&rsquo;re given r/c and the ATM straddle; buy-writes quote the two low strikes (isolating the OTM put, since the call is high-delta), and puts+stock quote the two high strikes (isolating the OTM call). Put deltas shown for each strike.</p>
+    <div class="difficulty">Difficulty:
+      <label><input type="radio" name="diff" value="easy"> Easy</label>
+      <label><input type="radio" name="diff" value="medium" checked> Medium</label>
+      <label><input type="radio" name="diff" value="hard"> Hard</label>
+    </div>
     <button class="start" id="dealBtn">Deal new scenario</button>
 
     <div id="board" style="display:none">
@@ -315,6 +326,19 @@
   function randint(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
   function rnd(a,b){ return a + Math.random()*(b-a); }
   function fmt2(c){ return (c/100).toFixed(2); }
+  function diffCfg(){   // easy/medium/hard: only differ in delays + whether the loading bar shows
+    var el = document.querySelector('input[name=diff]:checked');
+    var d = el ? el.value : 'medium';
+    if(d === 'easy') return { first:[15000,24000], second:[12000,18000], hideBar:false };
+    if(d === 'hard') return { first:[4000,7000],   second:[3000,6000],   hideBar:true  };
+    return                 { first:[8000,14000],  second:[6000,10000],  hideBar:false };
+  }
+  function pulseFlash(el){   // brief highlight to soften a full-content refresh
+    if(!el) return;
+    el.classList.remove('fair-pulse');
+    void el.offsetWidth;   // reflow so the animation restarts
+    el.classList.add('fair-pulse');
+  }
 
   /* ---------- tab switching ---------- */
   var tabBtns = [].slice.call(document.querySelectorAll('.tab'));
@@ -550,13 +574,15 @@
     if(bestBid!==null && bestOff!==null) return (bestBid+bestOff)/2;
     return bestBid!==null ? bestBid : (bestOff!==null ? bestOff : g.Sc);
   }
-  function centerOn(target){
+  function centerOn(target, smooth){
     var wrap=$('ladderWrap'), nearP=Math.round(target);
     var row=$('ladderBody').querySelector('tr[data-p="'+nearP+'"]'); if(!row) return;
     var rowH=row.offsetHeight;
-    wrap.scrollTop = row.offsetTop + (target-nearP)*rowH - wrap.clientHeight/2 + rowH/2;
+    var top = row.offsetTop + (target-nearP)*rowH - wrap.clientHeight/2 + rowH/2;
+    if(smooth && wrap.scrollTo){ wrap.scrollTo({top:top, behavior:'smooth'}); }
+    else { wrap.scrollTop = top; }
   }
-  function renderLadder(g, center){
+  function renderLadder(g, center, smooth){
     var Sc = g.Sc, hi = Sc + 75, lo = Sc - 75, cum;
     var bidCum = {}, offCum = {};
     cum = 0;
@@ -581,7 +607,7 @@
     var wrap = $('ladderWrap'), st = wrap.scrollTop;
     $('ladderBody').innerHTML = rows;
     if(shiftHeld && lockMid != null) centerOn(lockMid);
-    else if(center) centerOn(midMarket(g));
+    else if(center) centerOn(midMarket(g), smooth);
     else wrap.scrollTop = st;
   }
   function getClip(){ var v = Math.round((parseInt($('clip').value,10)||100)/100)*100; return Math.max(100, v); }
@@ -998,6 +1024,11 @@
   }
   function startImpactBar(ms){
     var fill=$('impactFill');
+    if(diffCfg().hideBar){   // hard mode: no visual countdown to the next move
+      fill.style.transition='none'; fill.style.width='0%';
+      $('impactBar').style.display='none'; $('impactLbl').style.display='none';
+      return;
+    }
     $('impactBar').style.display='block'; $('impactLbl').style.display='block';
     fill.style.transition='none'; fill.style.width='0%';
     fill.offsetWidth;  // reflow so the transition takes
@@ -1023,7 +1054,8 @@
     mmFills(g);                   // fill resting orders vs the FINAL value (g.mmFairC)
     reshapeAroundMyOrders(g);     // quote around any survivors so the book never crosses my order
     snapshotBook(g);              // refresh label snapshot for this update (first or second move)
-    renderLadder(g, true);
+    renderLadder(g, true, true);  // smooth-scroll re-center on a real fair move
+    pulseFlash($('tape')); pulseFlash($('bbo'));   // brief highlight to soften the redraw
   }
   function applyImpact(g, targetFair){
     resetImpactBar();
@@ -1086,8 +1118,9 @@
     g.mmFairC = Math.round(finalFair*100);                           // MMs judge my tests against the final value throughout
     displayCustomerOrder(o);
     pendingTarget = interFair;                                       // first move lands here after the delay
-    var firstDelay = 8000 + Math.floor(Math.random()*6000);   // 8-14s (first move)
-    g.secondDelay = 6000 + Math.floor(Math.random()*4000);    // 6-10s (resolution), fixed up front
+    var dc = diffCfg();
+    var firstDelay = dc.first[0] + Math.floor(Math.random()*(dc.first[1]-dc.first[0]));   // easy/medium/hard first-move window
+    g.secondDelay = dc.second[0] + Math.floor(Math.random()*(dc.second[1]-dc.second[0])); // resolution window, fixed up front
     impactTimer = setTimeout(function(){
       impactTimer=null;
       if(mockGame===g && g.trading && pendingTarget!=null){ var t=pendingTarget; pendingTarget=null; applyImpact(g, t); }
