@@ -534,6 +534,7 @@
     g.Sc = Math.round(g.S*100);
     g.mmFairC = g.Sc;
     g.liq = genLiquidity(g.Sc);
+    snapshotBook(g);
     g.myBid = {}; g.myOff = {}; g.myBuys = {}; g.mySells = {}; g.testBuys = {}; g.testSells = {};    g.trading = false;
     $('ladderWrap').classList.remove('armed');
     renderLadder(g, true);
@@ -584,10 +585,17 @@
     else wrap.scrollTop = st;
   }
   function getClip(){ var v = Math.round((parseInt($('clip').value,10)||100)/100)*100; return Math.max(100, v); }
-  function bestStockBidOff(g){
+  function snapshotBook(g){   // frozen book used for edge/risk labels; refreshed only when the ladder is fully replenished
+    var b={}, o={};
+    Object.keys(g.liq.bid).forEach(function(k){ b[k]=g.liq.bid[k]; });
+    Object.keys(g.liq.off).forEach(function(k){ o[k]=g.liq.off[k]; });
+    g.snapLiq = { bid:b, off:o };
+  }
+  function bestStockBidOff(g){   // reads from the snapshot so taker activity between refreshes doesn't shift the label
+    var src = g.snapLiq || g.liq;
     var bb=null, bo=null;
-    Object.keys(g.liq.bid).forEach(function(k){ if(g.liq.bid[k]>0){var p=+k; if(bb===null||p>bb)bb=p;} });
-    Object.keys(g.liq.off).forEach(function(k){ if(g.liq.off[k]>0){var p=+k; if(bo===null||p<bo)bo=p;} });
+    Object.keys(src.bid).forEach(function(k){ if(src.bid[k]>0){var p=+k; if(bb===null||p>bb)bb=p;} });
+    Object.keys(src.off).forEach(function(k){ if(src.off[k]>0){var p=+k; if(bo===null||p<bo)bo=p;} });
     return {bb:bb, bo:bo};
   }
   function custNotAggressive(g){   // customer's implied stock order isn't through the market -> nothing to do
@@ -621,10 +629,11 @@
     return reasonable >= f*DELTA_MULT/4;   // >= 1/4 of the fill's delta; taker fills (lifting the shown book) do NOT count
   }
   function reachRatio(g){   // order size vs the liquidity sitting between here and the cust's implied level
-    var o=g.custOrder; if(!o || o.impliedFair==null || !g.liq) return 0;
+    var o=g.custOrder; if(!o || o.impliedFair==null) return 0;
+    var src = g.snapLiq || g.liq; if(!src) return 0;
     var impC=Math.round(o.impliedFair*100), liq=0;
-    if(o.stockBuy){ Object.keys(g.liq.off).forEach(function(k){ if(+k<=impC && g.liq.off[k]>0) liq+=g.liq.off[k]; }); }  // offers up to their level
-    else { Object.keys(g.liq.bid).forEach(function(k){ if(+k>=impC && g.liq.bid[k]>0) liq+=g.liq.bid[k]; }); }             // bids down to their level
+    if(o.stockBuy){ Object.keys(src.off).forEach(function(k){ if(+k<=impC && src.off[k]>0) liq+=src.off[k]; }); }  // offers up to their level
+    else { Object.keys(src.bid).forEach(function(k){ if(+k>=impC && src.bid[k]>0) liq+=src.bid[k]; }); }             // bids down to their level
     return liq>0 ? (o.size*DELTA_MULT)/liq : 0;
   }
   function badFill(g){   // filling the cust is bad if the FINAL stock fair settles on the wrong side of their implied level
@@ -1013,6 +1022,7 @@
     g.liq = genLiquidity(g.Sc);   // market liquidity updates; my orders/fills persist
     mmFills(g);                   // fill resting orders vs the FINAL value (g.mmFairC)
     reshapeAroundMyOrders(g);     // quote around any survivors so the book never crosses my order
+    snapshotBook(g);              // refresh label snapshot for this update (first or second move)
     renderLadder(g, true);
   }
   function applyImpact(g, targetFair){
@@ -1050,6 +1060,7 @@
     var fair = +(midMarket(g)/100).toFixed(2);
     setFair(g, fair);                               // hold the fair where it is
     g.liq = genLiquidity(g.Sc);                     // replenish a fresh, full book around it
+    snapshotBook(g);                                // freeze the book for edge/risk labels until the next replenishment
     renderLadder(g, true);
     var o = genCustomerOrder(g); mockGame.custOrder = o;
     var ds = o.isOption ? (o.req.side==='call'?1:-1) : (o.label.indexOf('puts over')>=0?-1:1);

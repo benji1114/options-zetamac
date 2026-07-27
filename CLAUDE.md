@@ -131,7 +131,9 @@ The whole path is **predetermined at order arrival** so the market-makers can pr
 
 ### Wrong-trade & risk flags
 
-Two surfaces, both keyed off `o.stockBuy` (implied stock direction):
+Two surfaces, both keyed off `o.stockBuy` (implied stock direction).
+
+Both `custNotAggressive` and `reachRatio` read from `g.snapLiq`, a **frozen snapshot** of `g.liq` taken at each full ladder replenishment (customer-order arrival, first move, second move). Your in-between taker activity doesn't shift the label — otherwise sweeping the book would leak information via a flipped edge/risk classification.
 
 - **Stock ladder** (`stockTradeWarning`, red banner `#stockWarn`):
   - "Nothing to do" — customer's implied is at/below best bid (buy) or at/above best offer (sell) → `custNotAggressive`.
@@ -145,7 +147,7 @@ Two surfaces, both keyed off `o.stockBuy` (implied stock direction):
 
 ## Key state (`g` / `mockGame`)
 
-`S, Sc` (fair, cents), `mmFairC` (final fair MMs price off), `center, rc, days, rows, requests`, `liq{bid,off}` (market depth), `myBid, myOff` (resting), `myBuys, mySells` (fills), `trading`, `custOrder`, `interFair, finalFair, resolution, secondDelay`. Order carries `impliedFair, stockBuy, impactR, remaining, sweep/resting`.
+`S, Sc` (fair, cents), `mmFairC` (final fair MMs price off), `center, rc, days, rows, requests`, `liq{bid,off}` (market depth), `snapLiq{bid,off}` (frozen copy of `liq` for edge/risk labels; refreshed at each replenishment), `myBid, myOff` (resting), `myBuys, mySells` (fills), `trading`, `custOrder`, `interFair, finalFair, resolution, secondDelay`. Order carries `impliedFair, stockBuy, impactR, remaining, sweep/resting`.
 
 ## Tuning knobs (current values)
 
