@@ -767,10 +767,10 @@
   var SWEEP_BOOST = 0.30; // added chance a non-crossing option order still sweeps (~45% total)
   function pickDisplacement(){
     var r = Math.random();  // signed cents from theo; + = good to theo, - = bad
-    if(r < 0.10) return -(5 + Math.random()*5);   // bad by 5-10c
-    if(r < 0.18) return -(Math.random()*5);        // bad by 0-5c
-    if(r < 0.30) return (Math.random()*5);         // good by 0-5c
-    if(r < 0.60) return (5 + Math.random()*10);    // good by 5-15c
+    if(r < 0.13) return -(5 + Math.random()*5);   // bad by 5-10c
+    if(r < 0.25) return -(Math.random()*5);        // bad by 0-5c
+    if(r < 0.36) return (Math.random()*5);         // good by 0-5c
+    if(r < 0.63) return (5 + Math.random()*10);    // good by 5-15c
     return (15 + Math.random()*15);                // good by 15-30c
   }
   function dispPrice(theo, side, tick){          // grid price displaced from theo, good/bad side preserved
@@ -861,7 +861,7 @@
     if(!a){ echo.className='bad'; echo.textContent='Couldn\u2019t read that. Try  fill,  4.00 bid for 50,  or  100 offered at 5.00'; return; }
     if(o.remaining<=0){ echo.className=''; echo.textContent='Nothing left of the customer order to trade.'; return; }
     var custBidding = (o.side==='buy'), pxC = Math.round(o.price*100), myC = Math.round(a.price*100);
-    var noEdge = custNotAggressive(g), riskyReach = !noEdge && reachRatio(g) >= 0.8;
+    var noEdge = custNotAggressive(g), riskyReach = !noEdge && reachRatio(g) >= 1;
     function fillLbl(f){   // [class, warning] for a fill of f contracts
       if(noEdge) return ['bad','  \u26a0 No edge \u2014 the customer isn\u2019t through the stock market.'];
       var hedged = hedgedTest(g, o, f);   // did a stock test (filled at a reasonable level, >= 1/4 the size) cover this?

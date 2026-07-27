@@ -80,7 +80,7 @@ If you add option repricing anywhere, go through `optTheoAt` / the constant comb
 ### Customer orders (`customerOrder` → `genCustomerOrder` → `displayCustomerOrder`)
 
 - 65% option (a quoted **wing**, never ATM) / 35% combo (`C−P`; flips to a "K puts over combo" = `P−C` with the side flipped if the price would be negative).
-- Aggressiveness via `pickDisplacement` (signed cents off theo; ~18% "bad/passive", ~82% "good/aggressive", up to 30c through). Sizes from `CUST_SIZES` weighted by `CUST_SIZEW` (skewed large); sweeps use `CUST_SWEEP_W` and `SWEEP_BOOST` (~45% of option orders sweep the BBO).
+- Aggressiveness via `pickDisplacement` (signed cents off theo; ~25% "bad/passive", ~75% "good/aggressive", up to 30c through). Sizes from `CUST_SIZES` weighted by `CUST_SIZEW` (skewed large); sweeps use `CUST_SWEEP_W` and `SWEEP_BOOST` (~45% of option orders sweep the BBO).
 - Two derived fields drive everything downstream:
   - `o.impliedFair` — the stock level the customer's price implies (delta-1 inversion of theo).
   - `o.stockBuy` — the **implied stock direction** (side × delta sign). **A put buyer is an implied stock _seller_.** All direction/edge/risk logic keys off `o.stockBuy`, never the raw option side.
@@ -139,7 +139,7 @@ Two surfaces, both keyed off `o.stockBuy` (implied stock direction):
   - "Arbing yourself" — bidding above / offering below the customer's implied level.
 - **Action box fill label** (`fillLbl`, appended to the fill confirmation):
   - **No edge** (red) — `custNotAggressive` (keyed off **best bid/offer**, not the mid, so a mid-market bid is still tradeable). Takes priority.
-  - **Risky fill** (amber) — `reachRatio(g) ≥ 0.8`, where `reachRatio = o.size·DELTA_MULT / (liquidity between here and the implied level)`. Captures size *and* aggressiveness *and* the liquidity in the way: a small less-aggressive order into a thin level can still be risky. Flagged regardless of how it actually settles (no outcome spoiler).
+  - **Risky fill** (amber) — `reachRatio(g) ≥ 1`, where `reachRatio = o.size·DELTA_MULT / (liquidity between here and the implied level)`. Captures size *and* aggressiveness *and* the liquidity in the way: a small less-aggressive order into a thin level can still be risky. Flagged regardless of how it actually settles (no outcome spoiler).
   - **Covered** (green) — `hedgedTest`: the MMs *filled your resting* stock test (tracked in `testBuys`/`testSells`, separate from `myBuys`/`mySells`) at a reasonable level (buys at/below the implied, sells at/above — no self-arb) totaling **≥ ¼ of the fill's delta**. Only stock the MMs came and filled you on counts — lifting the shown book as a **taker** does NOT (that's not a test). This flips a risky fill to safe.
   - Otherwise green (good fill).
 
@@ -160,7 +160,7 @@ Two surfaces, both keyed off `o.stockBuy` (implied stock direction):
 | Resolution delay | 6–10s | `customerOrder` (`secondDelay`) |
 | Stock-test response | ~1.5s | `scheduleStockTest` |
 | MM fill prob | `1/(1+exp(-0.8·aggr))` (aggr = cents through final fair) | `fillProb` |
-| Risk threshold | `reachRatio ≥ 0.8` | `submitAction` |
+| Risk threshold | `reachRatio ≥ 1` | `submitAction` |
 | Hedge threshold | reasonable filled stock ≥ ¼ of fill delta | `hedgedTest` |
 | Customer mix | 65% option / 35% combo; sweep boost 0.30 | `genCustomerOrder` |
 
@@ -171,3 +171,4 @@ Two surfaces, both keyed off `o.stockBuy` (implied stock direction):
 - `badFill` and `netStock` are defined but no longer used by the live label path (superseded by `reachRatio`/`hedgedTest`); safe to remove.
 - `crossFills` is largely superseded by `reshapeAroundMyOrders`.
 - The risk flag is a heuristic surfaced at fill time; it does not spoil the settle (it reads risk ex-ante, not the predetermined outcome).
+- **TODO: freeze the MM-fill fair to ladder-refresh moments.** Taking available liquidity should not be able to shift the fair the market-makers use to judge my stock tests — otherwise sweeping the book becomes a way to move fill probabilities. For simplicity, make `g.mmFairC` (the fair `mmFills` reads) update only when the stock ladder is refreshed: at a new customer order, after the first (impact) move, and after the second (resolution) move — i.e. it just tracks `g.S` at those three moments. Between refreshes it stays put no matter what I do to the book. Note this is also a mechanic change: today `g.mmFairC` is pinned to `finalFair` from arrival (tests leak the final value); under the new rule the pre-move test is judged against the pre-move fair, so filling a resting bid before the first move no longer telegraphs the settle.
