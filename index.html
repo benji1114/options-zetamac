@@ -280,8 +280,8 @@
             <div id="custWrap" style="display:none">
               <div class="cust-hd">Customer order</div>
               <div id="custOrder"></div>
-              <div class="act-row"><input id="actionInput" autocomplete="off" spellcheck="false" placeholder="4.00 bid for 50"><button id="actionSubmit">Respond</button></div>
-              <div class="action-fmt">Respond to the customer: <code>4.00 bid for 50</code> &nbsp;or&nbsp; <code>100 offered at 5.00</code> (or <code>@</code>)</div>
+              <div class="act-row"><input id="actionInput" autocomplete="off" spellcheck="false" placeholder="fill   ·   4.00 bid for 50"><button id="actionSubmit">Respond</button></div>
+              <div class="action-fmt"><code>fill</code> to take the whole order &nbsp;·&nbsp; or quote: <code>4.00 bid for 50</code> / <code>100 offered at 5.00</code> (or <code>@</code>)</div>
               <div id="actionEcho"></div>
               <div class="cust-hd" id="impactLbl" style="display:none; margin-top:12px">Next market move</div>
               <div id="impactBar"><div id="impactFill"></div></div>
@@ -534,8 +534,7 @@
     g.Sc = Math.round(g.S*100);
     g.mmFairC = g.Sc;
     g.liq = genLiquidity(g.Sc);
-    g.myBid = {}; g.myOff = {}; g.myBuys = {}; g.mySells = {};
-    g.trading = false;
+    g.myBid = {}; g.myOff = {}; g.myBuys = {}; g.mySells = {}; g.testBuys = {}; g.testSells = {};    g.trading = false;
     $('ladderWrap').classList.remove('armed');
     renderLadder(g, true);
   }
@@ -614,12 +613,12 @@
     Object.keys(g.mySells).forEach(function(k){ s+=g.mySells[k]; });
     return b-s;
   }
-  function hedgedTest(g, o, f){   // a stock test mitigates risk if filled stock (at a reasonable level) is >= 1/4 of the option
+  function hedgedTest(g, o, f){   // a stock test mitigates risk if MM-filled RESTING stock (at a reasonable level) is >= 1/4 of the option
     if(!o || o.impliedFair==null) return false;
     var impC=Math.round(o.impliedFair*100), reasonable=0;
-    if(o.stockBuy){ Object.keys(g.myBuys).forEach(function(k){ if(+k<=impC) reasonable+=g.myBuys[k]; }); }   // bought at/below their level (didn't arb yourself)
-    else { Object.keys(g.mySells).forEach(function(k){ if(+k>=impC) reasonable+=g.mySells[k]; }); }            // sold at/above their level
-    return reasonable >= f*DELTA_MULT/4;   // >= 1/4 of the fill's delta
+    if(o.stockBuy){ Object.keys(g.testBuys).forEach(function(k){ if(+k<=impC) reasonable+=g.testBuys[k]; }); }   // MMs filled our resting bid at/below their level
+    else { Object.keys(g.testSells).forEach(function(k){ if(+k>=impC) reasonable+=g.testSells[k]; }); }            // MMs filled our resting offer at/above their level
+    return reasonable >= f*DELTA_MULT/4;   // >= 1/4 of the fill's delta; taker fills (lifting the shown book) do NOT count
   }
   function reachRatio(g){   // order size vs the liquidity sitting between here and the cust's implied level
     var o=g.custOrder; if(!o || o.impliedFair==null || !g.liq) return 0;
@@ -855,9 +854,11 @@
   function submitAction(){
     var g = mockGame, o = g && g.custOrder, echo = $('actionEcho');
     if(!g || !o) return;
-    var a = parseAction($('actionInput').value);
-    if(!a){ echo.className='bad'; echo.textContent='Couldn\u2019t read that. Try  4.00 bid for 50  or  100 offered at 5.00'; return; }
     if(o.remaining==null) o.remaining = o.sweep ? (o.resting||0) : o.size;
+    var raw = $('actionInput').value.trim().toLowerCase(), a;
+    if(raw==='fill'){ a = (o.side==='buy') ? {side:'offer',price:o.price,size:o.remaining} : {side:'bid',price:o.price,size:o.remaining}; }  // shortcut: take the whole order at their price
+    else { a = parseAction($('actionInput').value); }
+    if(!a){ echo.className='bad'; echo.textContent='Couldn\u2019t read that. Try  fill,  4.00 bid for 50,  or  100 offered at 5.00'; return; }
     if(o.remaining<=0){ echo.className=''; echo.textContent='Nothing left of the customer order to trade.'; return; }
     var custBidding = (o.side==='buy'), pxC = Math.round(o.price*100), myC = Math.round(a.price*100);
     var noEdge = custNotAggressive(g), riskyReach = !noEdge && reachRatio(g) >= 0.8;
@@ -940,17 +941,17 @@
     return +(currentFair + f * (impliedFair - currentFair)).toFixed(2);
   }
   var impactTimer = null, pendingTarget = null, resolutionTimer = null, dealerFillTimer = null;
-  function fillProb(aggrCents){ return 1/(1 + Math.exp(-0.45*(aggrCents - 1))); }  // cents through fair
+  function fillProb(aggrCents){ return 1/(1 + Math.exp(-0.8*aggrCents)); }  // cents through fair; steep + centered at fair
   function mmFills(g){
     var fairC = (g.mmFairC != null) ? g.mmFairC : g.Sc;
     Object.keys(g.myBid).map(Number).forEach(function(p){
       if(g.myBid[p]>0 && Math.random() < fillProb(p - fairC)){
-        g.myBuys[p]=(g.myBuys[p]||0)+g.myBid[p]; delete g.myBid[p];
+        g.myBuys[p]=(g.myBuys[p]||0)+g.myBid[p]; g.testBuys[p]=(g.testBuys[p]||0)+g.myBid[p]; delete g.myBid[p];  // MMs came to us (a real test)
       }
     });
     Object.keys(g.myOff).map(Number).forEach(function(p){
       if(g.myOff[p]>0 && Math.random() < fillProb(fairC - p)){
-        g.mySells[p]=(g.mySells[p]||0)+g.myOff[p]; delete g.myOff[p];
+        g.mySells[p]=(g.mySells[p]||0)+g.myOff[p]; g.testSells[p]=(g.testSells[p]||0)+g.myOff[p]; delete g.myOff[p];
       }
     });
   }
@@ -1045,10 +1046,11 @@
     if(resolutionTimer){ clearTimeout(resolutionTimer); resolutionTimer=null; }   // ...then clear it and any others
     if(dealerFillTimer){ clearTimeout(dealerFillTimer); dealerFillTimer=null; }
     if(stockTestTimer){ clearTimeout(stockTestTimer); stockTestTimer=null; }
-    g.myBid = {}; g.myOff = {}; g.myBuys = {}; g.mySells = {};   // stock tests only carry within one order; each new order is a fresh round
+    g.myBid = {}; g.myOff = {}; g.myBuys = {}; g.mySells = {}; g.testBuys = {}; g.testSells = {};   // stock tests only carry within one order; each new order is a fresh round
     var fair = +(midMarket(g)/100).toFixed(2);
-    repriceForOrder(g, fair);                       // price order off current fair
-    renderLadder(g);                                // show the fresh (cleared) ladder
+    setFair(g, fair);                               // hold the fair where it is
+    g.liq = genLiquidity(g.Sc);                     // replenish a fresh, full book around it
+    renderLadder(g, true);
     var o = genCustomerOrder(g); mockGame.custOrder = o;
     var ds = o.isOption ? (o.req.side==='call'?1:-1) : (o.label.indexOf('puts over')>=0?-1:1);
     o.impliedFair = +(fair + (o.price - o.theo)/ds).toFixed(2);       // fixed stock level the cust price implies
